@@ -5,18 +5,43 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix acttype: <https://w3id.org/ogc/rim/activity-type/> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
 
 mom: a owl:Ontology ;
     rdfs:label "Model of Models flood workflow activities" ;
     owl:versionInfo "0.1" .
 
-# Activities
+# Workflow
+#
+# The generic workflow classes come from the activity type register profile
+# (https://w3id.org/ogc/rim/activity-type/): a run of the MoM workflow is an acttype:WorkflowRun
+# (a prov:Activity), executed by an acttype:WorkflowRunner (a prov:Agent, the MoM software), and
+# follows the plan below, an acttype:WorkflowPlan (a prov:Plan, so a prov:Entity). A run records
+# them with prov:wasAssociatedWith and prov:qualifiedAssociation / prov:hadPlan; each step
+# activity is dcterms:isPartOf the run and p-plan:correspondsToStep its step.
 
-mom:WorkflowRun a owl:Class ;
-    rdfs:subClassOf prov:Activity ;
-    owl:equivalentClass <https://w3id.org/ogc/ospd/activity-type/workflow> ;   # activity type cited by the traces since 26 Nov 2026
-    rdfs:label "Workflow run" ;
-    rdfs:comment "One execution of the MoM workflow." .
+mom:workflow a acttype:WorkflowPlan, p-plan:Plan, prov:Plan, prov:Entity ;
+    rdfs:label "Model of Models flood workflow" ;
+    rdfs:comment "The steps of one MoM cycle: per-watershed aggregation of each gridded source, hazard score accumulation with extra model inputs, and the final alert from the hazard scores of all sources." ;
+    dcterms:hasVersion "0.0.1-alpha" .
+
+mom:workflow-aggregation a p-plan:Step ;
+    p-plan:isStepOfPlan mom:workflow ;
+    rdfs:label "Per-watershed aggregation" ;
+    dcterms:type <https://w3id.org/ogc/ospd/activity-type/ZonalStatistics> .
+
+mom:workflow-hazard-accumulation a p-plan:Step ;
+    p-plan:isStepOfPlan mom:workflow ;
+    p-plan:isPrecededBy mom:workflow-aggregation ;
+    rdfs:label "Hazard score accumulation" ;
+    dcterms:type <https://w3id.org/ogc/ospd/activity-type/WeightedScoringAndClassification> .
+
+mom:workflow-final-alert a p-plan:Step ;
+    p-plan:isStepOfPlan mom:workflow ;
+    p-plan:isPrecededBy mom:workflow-hazard-accumulation ;
+    rdfs:label "Final alert" ;
+    dcterms:type <https://w3id.org/ogc/ospd/activity-type/ScoringAndProgressTracking> .
 
 # Process types: ZonalStatistics, WeightedScoringAndClassification and ScoringAndProgressTracking are
 # defined by the OSPD activity types register, https://w3id.org/ogc/ospd/activity-type/ (26 Nov 2026).

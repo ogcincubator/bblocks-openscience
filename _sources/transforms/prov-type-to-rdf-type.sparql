@@ -1,0 +1,26 @@
+# Entail rdf:type from prov:type.
+#
+# PROV-O represents the PROV-DM prov:type attribute as rdf:type; the PROV building blocks
+# map entityType / activityType / agentType to prov:type, so those classes are not asserted
+# as rdf:type in the uplifted RDF. This query returns the input graph unchanged, plus
+# ?x rdf:type ?t for every IRI-valued prov:type (literal prov:type values are not classes,
+# so they are left as they are).
+#
+# Shared by the transforms.yaml of the blocks under _sources/prov-examples and
+# _sources/prov-profiles.
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+CONSTRUCT {
+  ?s ?p ?o .
+  ?x rdf:type ?type .
+}
+WHERE {
+  { ?s ?p ?o }
+  UNION
+  {
+    ?x prov:type ?type .
+    FILTER(isIRI(?type))
+  }
+}

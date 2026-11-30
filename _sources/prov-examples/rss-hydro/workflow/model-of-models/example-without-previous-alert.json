@@ -2,7 +2,10 @@
   {
     "id": "run:mom",
     "provType": "Agent",
-    "agentType": "prov:SoftwareAgent",
+    "agentType": [
+      "prov:SoftwareAgent",
+      "acttype:WorkflowRunner"
+    ],
     "name": "MoMProduction",
     "dcterms:hasVersion": "0.0.1-alpha"
   },
@@ -21,7 +24,7 @@
   {
     "id": "run:workflow-run",
     "provType": "Activity",
-    "activityType": "https://w3id.org/ogc/ospd/activity-type/workflow",
+    "activityType": "acttype:WorkflowRun",
     "name": "MoM workflow run, 2026-03-02 00:00",
     "startedAtTime": "2026-03-02T01:05:33Z",
     "endedAtTime": "2026-03-02T01:12:52Z",
@@ -29,7 +32,22 @@
       "run:mom",
       "run:rss-hydro",
       "run:server"
-    ]
+    ],
+    "qualifiedAssociation": {
+      "provType": "Association",
+      "agent": "run:mom",
+      "hadPlan": "mom:workflow"
+    }
+  },
+  {
+    "id": "mom:workflow",
+    "provType": "Entity",
+    "entityType": [
+      "prov:Plan",
+      "acttype:WorkflowPlan"
+    ],
+    "name": "Model of Models flood workflow",
+    "dcterms:hasVersion": "0.0.1-alpha"
   },
   {
     "id": "run:umd",
@@ -48,12 +66,6 @@
     "provType": "Agent",
     "agentType": "prov:Organization",
     "name": "Provider of sources 1 and 2"
-  },
-  {
-    "id": "run:noaa",
-    "provType": "Agent",
-    "agentType": "prov:Organization",
-    "name": "NOAA (VIIRS)"
   },
   {
     "id": "run:watersheds",
@@ -107,7 +119,8 @@
       "run:rss-hydro",
       "run:server"
     ],
-    "dcterms:isPartOf": "run:workflow-run"
+    "dcterms:isPartOf": "run:workflow-run",
+    "p-plan:correspondsToStep": "mom:workflow-aggregation"
   },
   {
     "id": "run:gfms-aggregates",
@@ -222,7 +235,8 @@
       "run:rss-hydro",
       "run:server"
     ],
-    "dcterms:isPartOf": "run:workflow-run"
+    "dcterms:isPartOf": "run:workflow-run",
+    "p-plan:correspondsToStep": "mom:workflow-hazard-accumulation"
   },
   {
     "id": "run:gfms-summary",
@@ -317,38 +331,6 @@
     "wasDerivedFrom": "run:source-2-data"
   },
   {
-    "id": "run:viirs-data",
-    "provType": "Entity",
-    "entityType": "prov:Entity",
-    "name": "VIIRS flood extent 20260228",
-    "dcat:downloadURL": "https://example.org/viirs/VIIRS_20260228.tif",
-    "mom:dataType": "VIIRS",
-    "dcterms:format": "GeoTIFF",
-    "mom:dataTime": "2026-02-28T00:00:00Z",
-    "generatedAtTime": "2026-03-01T09:02:13Z",
-    "wasAttributedTo": "run:noaa"
-  },
-  {
-    "id": "run:viirs-score",
-    "provType": "Entity",
-    "entityType": "mom:HazardScore",
-    "name": "VIIRS hazard scores 20260228",
-    "mom:dataType": "VIIRS",
-    "dcterms:format": "text/csv",
-    "mom:dataTime": "2026-02-28T00:00:00Z",
-    "generatedAtTime": "2026-03-01T11:41:08Z",
-    "wasDerivedFrom": "run:viirs-data"
-  },
-  {
-    "id": "run:final-alert-prev",
-    "provType": "Entity",
-    "entityType": "prov:Entity",
-    "name": "Final_Alert/Final_Alert_2026030118.csv",
-    "dcterms:format": "text/csv",
-    "generatedAtTime": "2026-03-01T19:13:02Z",
-    "wasGeneratedBy": "https://example.org/mom/run/2026030118/final-alert"
-  },
-  {
     "id": "run:admin-centroids",
     "provType": "Entity",
     "entityType": "prov:Entity",
@@ -369,8 +351,6 @@
       "run:final-attributes",
       "run:source-1-score",
       "run:source-2-score",
-      "run:viirs-score",
-      "run:final-alert-prev",
       "run:admin-centroids"
     ],
     "generated": "run:final-alert-output",
@@ -379,7 +359,8 @@
       "run:rss-hydro",
       "run:server"
     ],
-    "dcterms:isPartOf": "run:workflow-run"
+    "dcterms:isPartOf": "run:workflow-run",
+    "p-plan:correspondsToStep": "mom:workflow-final-alert"
   },
   {
     "id": "run:final-alert-output",
@@ -393,8 +374,6 @@
       "run:final-attributes",
       "run:source-1-score",
       "run:source-2-score",
-      "run:viirs-score",
-      "run:final-alert-prev",
       "run:admin-centroids"
     ]
   }

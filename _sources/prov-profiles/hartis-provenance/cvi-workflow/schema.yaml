@@ -44,7 +44,9 @@ properties:
       executionImage:
         type: string
   plans:
-    description: Design-time plans, one per processing step.
+    description: >-
+      Design-time plans, one per processing step: the p-plan:Steps of the workflow definition
+      (p-plan:isStepOfPlan).
     type: array
     minItems: 1
     items:
@@ -62,18 +64,24 @@ properties:
         sourceCode:
           type: string
   runtime:
-    description: The workflow execution as a whole, containing the step activities.
+    description: >-
+      The workflow execution as a whole (an acttype:WorkflowRun), containing the step activities,
+      each dcterms:isPartOf it.
     allOf:
       - $ref: bblocks://ogc.ogc-utils.prov-activity
     required:
       - id
       - provType
-      - workflowDefinition
+      - qualifiedAssociation
       - activities
     properties:
-      workflowDefinition:
-        description: Reference to the workflow definition this run executes.
-        type: string
+      qualifiedAssociation:
+        description: >-
+          The run follows the workflow definition (prov:hadPlan), executed by its workflow
+          runner (prov:agent).
+        required:
+          - agent
+          - hadPlan
       activities:
         type: array
         minItems: 1
@@ -103,7 +111,7 @@ $defs:
       - generated
     properties:
       plan:
-        description: Reference to the design-time plan this step executes.
+        description: The step of the workflow plan this activity executes (p-plan:correspondsToStep).
         type: string
       used:
         type: array

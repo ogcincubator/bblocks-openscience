@@ -1,7 +1,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 description: A MoM activity is a processing activity of one of the process types, linked to its register term.
 allOf:
-  - $ref: bblocks://ogc.osc.rss-hydro.processing-activity
+  - $ref: bblocks://ogc.osc.prov-examples.rss-hydro.processing-activity
   - $ref: '#/$defs/isMomActivity'
   - required: [processType]
   - if:

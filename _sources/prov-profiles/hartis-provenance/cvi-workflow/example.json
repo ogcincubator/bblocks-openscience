@@ -9,7 +9,7 @@
     "provType": "Entity",
     "entityType": [
       "prov:Plan",
-      "ospd:WorkflowDefinition",
+      "p-plan:Plan",
       "acttype:WorkflowPlan"
     ],
     "label": "HARTIS Coastal Vulnerability Index workflow",
@@ -20,7 +20,8 @@
     {
       "id": "hartis:cvi-workflow/step/setup-env",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Validate CVI configuration and initialize output workspace",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-configuration-validation",
       "sourceCode": "steps/setup_env.py"
@@ -28,7 +29,8 @@
     {
       "id": "hartis:cvi-workflow/step/extract-coastline",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Extract coastline geometry for selected AOI",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-coastline-extraction",
       "sourceCode": "steps/extract_coastline.py"
@@ -36,7 +38,8 @@
     {
       "id": "hartis:cvi-workflow/step/generate-transects",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Generate cross-shore transects from coastline",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-transect-generation",
       "sourceCode": "steps/generate_transects.py"
@@ -44,7 +47,8 @@
     {
       "id": "hartis:cvi-workflow/step/compute-landcover",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute land-cover vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-land-cover-analysis",
       "sourceCode": "steps/compute_landcover.py"
@@ -52,7 +56,8 @@
     {
       "id": "hartis:cvi-workflow/step/compute-slope",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute slope vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/GA021",
       "sourceCode": "steps/compute_slope.py"
@@ -60,7 +65,8 @@
     {
       "id": "hartis:cvi-workflow/step/compute-erosion",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute erosion vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-erosion-data-integration",
       "sourceCode": "steps/compute_erosion.py"
@@ -68,7 +74,8 @@
     {
       "id": "hartis:cvi-workflow/step/compute-elevation",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute coastal elevation vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-elevation-analysis",
       "sourceCode": "steps/compute_elevation.py"
@@ -76,7 +83,8 @@
     {
       "id": "hartis:cvi-workflow/step/compute-cvi",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute final Coastal Vulnerability Index classification",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-vulnerability-index-scoring",
       "sourceCode": "steps/compute_cvi.py"
@@ -87,7 +95,11 @@
     "provType": "Activity",
     "activityType": "acttype:WorkflowRun",
     "label": "Illustrative CVI workflow execution",
-    "workflowDefinition": "hartis:cvi-workflow",
+    "qualifiedAssociation": {
+      "provType": "Association",
+      "agent": "hartis:cvi-workflow/container/cvi-workflow-latest",
+      "hadPlan": "hartis:cvi-workflow"
+    },
     "used": [
       "hartis:cvi-run-example-001/entity/cvi-scoring-config",
       "hartis:cvi-run-example-001/entity/med-coastal-aois",
@@ -99,7 +111,12 @@
     ],
     "generated": "hartis:cvi-run-example-001/entity/transects-with-cvi-equal",
     "wasAssociatedWith": [
-      "hartis:cvi-workflow/container/cvi-workflow-latest"
+      {
+        "id": "hartis:cvi-workflow/container/cvi-workflow-latest",
+        "provType": "Agent",
+        "agentType": ["prov:SoftwareAgent", "acttype:WorkflowRunner"],
+        "label": "CVI workflow container (ghcr.io/hartis-org/cvi-workflow:latest)"
+      }
     ],
     "activities": [
       {
@@ -318,7 +335,7 @@
   ],
   "notes": [
     "This is a normalized HARTIS workflow skeleton, not a final OSPD serialization.",
-    "The runtime activities are linked to design-time plans through plan identifiers.",
+    "The runtime activities are part of the run (dcterms:isPartOf) and correspond to the steps of the workflow plan (p-plan:correspondsToStep).",
     "External data sources are represented as entities; the exact representation of service calls remains open.",
     "All processType URIs are provisional and are not official Register identifiers.",
     "Credentials are intentionally not represented as values."

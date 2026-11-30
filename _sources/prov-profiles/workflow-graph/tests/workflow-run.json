@@ -1,0 +1,41 @@
+[
+  {
+    "id": "urn:example:workflow:cool-spots",
+    "provType": "Entity",
+    "entityType": ["prov:Plan", "acttype:WorkflowPlan"],
+    "label": "Cool spots workflow"
+  },
+  {
+    "id": "urn:example:agent:pipeline",
+    "provType": "Agent",
+    "agentType": ["prov:SoftwareAgent", "acttype:WorkflowRunner"],
+    "label": "Spatial workflow runner"
+  },
+  {
+    "id": "urn:example:run:42",
+    "provType": "Activity",
+    "activityType": "acttype:WorkflowRun",
+    "used": "urn:example:dataset:areas-wgs84",
+    "generated": "urn:example:dataset:areas-utm32n",
+    "wasAssociatedWith": "urn:example:agent:pipeline",
+    "qualifiedAssociation": {
+      "provType": "Association",
+      "agent": "urn:example:agent:pipeline",
+      "hadPlan": "urn:example:workflow:cool-spots"
+    }
+  },
+  {
+    "id": "urn:example:step:reproject",
+    "provType": "Activity",
+    "activityType": "https://w3id.org/ogc/ospd/activity-type/GA018",
+    "used": "urn:example:dataset:areas-wgs84",
+    "generated": "urn:example:dataset:areas-utm32n",
+    "wasAssociatedWith": "urn:example:agent:pipeline",
+    "dcterms:isPartOf": "urn:example:run:42"
+  },
+  {
+    "id": "urn:example:dataset:areas-wgs84",
+    "provType": "Entity",
+    "label": "Green areas (WGS 84)"
+  }
+]
