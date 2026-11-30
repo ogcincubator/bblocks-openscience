@@ -1,0 +1,40 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:aganitha:run:drought-pipeline:20260807T060000Z> a prov:Activity,
+        <https://w3id.org/ogc/rim/activity-type/WorkflowRun> ;
+    rdfs:label "Anvikshana drought pipeline run, 7 August 2026" ;
+    prov:generated <urn:aganitha:dataset:drought-projection>,
+        <urn:aganitha:report:validation-metrics> ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity <urn:aganitha:dataset:precipitation-reference-period> ;
+            prov:hadRole <https://example.org/ospd/roles/fittingReference> ],
+        [ a prov:Usage ;
+            prov:entity <urn:aganitha:source:dicra-mandal-archive> ;
+            prov:hadRole <https://example.org/ospd/roles/sourceArchive> ],
+        [ a prov:Usage ;
+            prov:entity <urn:aganitha:scheme:drought-severity-classes> ;
+            prov:hadRole <https://example.org/ospd/roles/classificationScheme> ],
+        [ a prov:Usage ;
+            prov:entity <urn:aganitha:dataset:precipitation-series> ;
+            prov:hadRole <https://example.org/ospd/roles/inputSeries> ],
+        [ a prov:Usage ;
+            prov:entity <urn:aganitha:reference:soil-moisture-extrema> ;
+            prov:hadRole <https://example.org/ospd/roles/normalisationReference> ],
+        [ a prov:Usage ;
+            prov:entity <urn:aganitha:partition:district-folds> ;
+            prov:hadRole <https://example.org/ospd/roles/validationPartition> ],
+        [ a prov:Usage ;
+            prov:entity <urn:aganitha:reference:ndvi-extrema> ;
+            prov:hadRole <https://example.org/ospd/roles/normalisationReference> ] ;
+    prov:startedAtTime "2026-08-07T06:00:00+00:00"^^xsd:dateTime ;
+    prov:type <https://w3id.org/ogc/rim/activity-type/WorkflowRun> ;
+    prov:used <urn:aganitha:dataset:precipitation-reference-period>,
+        <urn:aganitha:dataset:precipitation-series>,
+        <urn:aganitha:partition:district-folds>,
+        <urn:aganitha:reference:ndvi-extrema>,
+        <urn:aganitha:reference:soil-moisture-extrema>,
+        <urn:aganitha:scheme:drought-severity-classes>,
+        <urn:aganitha:source:dicra-mandal-archive> .
+

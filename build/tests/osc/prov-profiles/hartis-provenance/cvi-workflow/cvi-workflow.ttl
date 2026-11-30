@@ -17,16 +17,16 @@ hartis:cvi-run-example-001 a prov:Bundle,
     dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
     p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/compute-cvi> ;
     prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-cvi-equal> ;
-    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ],
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-elevation> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/elevationScore> ],
         [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-erosion> ;
             prov:hadRole <https://hartis.org/ospd2026/role/erosionScore> ],
-        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-slope> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/slopeScore> ],
         [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-land-cover> ;
             prov:hadRole <https://hartis.org/ospd2026/role/landCoverScore> ],
-        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-elevation> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/elevationScore> ] ;
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-slope> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/slopeScore> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ] ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-vulnerability-index-scoring> ;
     prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-elevation>,
         <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-erosion>,
@@ -100,12 +100,12 @@ hartis:cvi-run-example-001 a prov:Bundle,
     dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
     p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/compute-elevation> ;
     prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-elevation> ;
-    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/sourceElevationRaster> ],
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ],
         [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
             prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ],
-        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ] ;
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/sourceElevationRaster> ] ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-elevation-analysis> ;
     prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem>,
         <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson>,
@@ -118,12 +118,12 @@ hartis:cvi-run-example-001 a prov:Bundle,
     dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
     p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/compute-erosion> ;
     prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-erosion> ;
-    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/deltares-chw-erosion-wfs> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/deltares-chw-erosion-wfs> ;
             prov:hadRole <https://hartis.org/ospd2026/role/sourceErosionClasses> ],
         [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ],
-        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ] ;
+            prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ] ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-erosion-data-integration> ;
     prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/deltares-chw-erosion-wfs>,
         <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson>,
@@ -138,10 +138,10 @@ hartis:cvi-run-example-001 a prov:Bundle,
     prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-land-cover> ;
     prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
             prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ],
-        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/esa-worldcover-2021> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/sourceLandCoverRaster> ],
         [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ] ;
+            prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/esa-worldcover-2021> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/sourceLandCoverRaster> ] ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-land-cover-analysis> ;
     prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/esa-worldcover-2021>,
         <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson>,
@@ -154,12 +154,12 @@ hartis:cvi-run-example-001 a prov:Bundle,
     dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
     p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/compute-slope> ;
     prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-slope> ;
-    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
             prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ],
         [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/sourceElevationRaster> ],
-        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
-            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ] ;
+            prov:hadRole <https://hartis.org/ospd2026/role/sourceElevationRaster> ] ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/GA021> ;
     prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem>,
         <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson>,

@@ -1,6 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <https://example.org/vegetation-productivity#> .
-@prefix ns2: <http://spdx.org/rdf/terms#> .
+@prefix ns1: <http://spdx.org/rdf/terms#> .
+@prefix ns2: <https://example.org/vegetation-productivity#> .
 @prefix ns3: <https://example.org/openeo#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -13,65 +13,65 @@
     rdfs:label "Seasonal Sen Slope" ;
     dcterms:conformsTo <https://schemas.stacspec.org/v1.0.0/collection-spec/json-schema/collection.json> ;
     dcterms:title "Seasonal Sen Slope" ;
-    ns2:checksum [ ns2:algorithm ns2:checksumAlgorithm_sha256 ;
-            ns2:checksumValue "a7d2e4f6081b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e2f4a6b8c0d" ] ;
+    ns1:checksum [ ns1:algorithm ns1:checksumAlgorithm_sha256 ;
+            ns1:checksumValue "a7d2e4f6081b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e2f4a6b8c0d" ] ;
     prov:generatedAtTime "2026-08-21T11:06:00+00:00"^^xsd:dateTime ;
     prov:hadMember <https://example.org/stac/collections/sen/items/DeltaIR_SAVI>,
         <https://example.org/stac/collections/sen/items/PercentChange_SAVI> ;
     prov:type prov:Collection ;
     prov:wasAttributedTo <https://orcid.org/0000-0003-4718-2959> ;
-    prov:wasDerivedFrom ns1:sen_slope_results ;
-    prov:wasGeneratedBy ns1:step2_post_sen_stac_metadata .
+    prov:wasDerivedFrom ns2:sen_slope_results ;
+    prov:wasGeneratedBy ns2:step2_post_sen_stac_metadata .
 
-ns1:gdal a prov:Agent,
+ns2:gdal a prov:Agent,
         prov:SoftwareAgent,
         schema:SoftwareApplication ;
     rdfs:label "GDAL (gdalwarp, COG driver)" ;
-    prov:actedOnBehalfOf ns1:postprocessing_container ;
+    prov:actedOnBehalfOf ns2:postprocessing_container ;
     prov:type prov:SoftwareAgent,
         schema:SoftwareApplication ;
     schema:softwareVersion "3.9.2" .
 
-ns1:openeo_backend a prov:Agent,
+ns2:openeo_backend a prov:Agent,
         prov:SoftwareAgent,
         ns3:Backend ;
     rdfs:label "openEO backend" ;
-    prov:qualifiedDelegation [ prov:agent ns1:openeo_client ;
-            prov:hadActivity ns1:step1_bap ] ;
+    prov:qualifiedDelegation [ prov:agent ns2:openeo_client ;
+            prov:hadActivity ns2:step1_bap ] ;
     prov:type prov:SoftwareAgent,
         ns3:Backend ;
-    ns1:backendUrl "https://openeo.example.org" .
+    ns2:backendUrl "https://openeo.example.org" .
 
-ns1:sen_slope_container a prov:Agent,
+ns2:sen_slope_container a prov:Agent,
         prov:SoftwareAgent,
-        ns1:Container ;
+        ns2:Container ;
     rdfs:label "Seasonal Sen slope container" ;
-    prov:qualifiedDelegation [ prov:agent ns1:prefect ;
-            prov:hadActivity ns1:step2_seasonal_sen_slope ] ;
+    prov:qualifiedDelegation [ prov:agent ns2:prefect ;
+            prov:hadActivity ns2:step2_seasonal_sen_slope ] ;
     prov:type prov:SoftwareAgent,
-        ns1:Container ;
-    ns1:baseImage "ecco-algorithm-base:1.1.0" ;
-    ns1:containerImage "ghcr.io/example-org/ecco-sen-slope:1.2.0" .
+        ns2:Container ;
+    ns2:baseImage "ecco-algorithm-base:1.1.0" ;
+    ns2:containerImage "ghcr.io/example-org/ecco-sen-slope:1.2.0" .
 
-ns1:step2_post_sen_stac_metadata a prov:Activity,
+ns2:step2_post_sen_stac_metadata a prov:Activity,
         <https://w3id.org/ogc/ospd/activity-type/catalog-export> ;
     rdfs:label "Step 2 post-processing: create STAC metadata for the Sen slope results" ;
-    dcterms:isPartOf ns1:vegetation_productivity_run ;
+    dcterms:isPartOf ns2:vegetation_productivity_run ;
     rdfs:comment "Creates STAC collection and items for the COGs and embeds the available provenance information: algorithm repository and version, processing backend and input parameters." ;
     prov:endedAtTime "2026-08-21T11:06:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ns1:postprocessing_container ;
-            prov:hadPlan ns1:postprocessing_code ],
-        [ prov:agent ns1:pystac ],
-        [ prov:agent ns1:prefect ] ;
+    prov:qualifiedAssociation [ prov:agent ns2:postprocessing_container ;
+            prov:hadPlan ns2:postprocessing_code ],
+        [ prov:agent ns2:prefect ],
+        [ prov:agent ns2:pystac ] ;
     prov:startedAtTime "2026-08-21T11:02:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/catalog-export> ;
-    prov:used ns1:bap_process_graph,
-        ns1:sen_slope_algorithm,
-        ns1:sen_slope_results,
-        ns1:workflow_parameters ;
-    prov:wasInformedBy ns1:step2_seasonal_sen_slope .
+    prov:used ns2:bap_process_graph,
+        ns2:sen_slope_algorithm,
+        ns2:sen_slope_results,
+        ns2:workflow_parameters ;
+    prov:wasInformedBy ns2:step2_seasonal_sen_slope .
 
-ns1:vegetation_productivity_flow a prov:Entity,
+ns2:vegetation_productivity_flow a prov:Entity,
         prov:Plan,
         schema:SoftwareSourceCode,
         <https://w3id.org/ogc/rim/activity-type/WorkflowPlan> ;
@@ -81,7 +81,7 @@ ns1:vegetation_productivity_flow a prov:Entity,
         schema:SoftwareSourceCode,
         <https://w3id.org/ogc/rim/activity-type/WorkflowPlan> ;
     prov:wasAttributedTo <https://orcid.org/0000-0003-4718-2959> ;
-    ns1:flowName "vegetation-productivity-trend" ;
+    ns2:flowName "vegetation-productivity-trend" ;
     schema:codeRepository "https://github.com/example-org/people-ecco-workflows" ;
     schema:programmingLanguage "Python" ;
     schema:version "0.4.0" .
@@ -91,17 +91,17 @@ ns1:vegetation_productivity_flow a prov:Entity,
     rdfs:label "Best available pixels from Sentinel-2 scenes over AOI" ;
     dcterms:conformsTo <https://schemas.stacspec.org/v1.0.0/collection-spec/json-schema/collection.json> ;
     dcterms:title "Best available pixels from Sentinel-2 scenes over AOI" ;
-    ns2:checksum [ ns2:algorithm ns2:checksumAlgorithm_sha256 ;
-            ns2:checksumValue "3f1c9a0e7b2d4c6f8a1e5b7d9c0f2a4e6b8d0c1e3f5a7b9d2c4e6f8a0b1c3d5e" ] ;
+    ns1:checksum [ ns1:algorithm ns1:checksumAlgorithm_sha256 ;
+            ns1:checksumValue "3f1c9a0e7b2d4c6f8a1e5b7d9c0f2a4e6b8d0c1e3f5a7b9d2c4e6f8a0b1c3d5e" ] ;
     prov:generatedAtTime "2026-08-21T10:49:00+00:00"^^xsd:dateTime ;
     prov:hadMember <https://example.org/stac/collections/bap/items/Sakar_complete_months_2021_2025_2021_01_indices_savi>,
         <https://example.org/stac/collections/bap/items/Sakar_complete_months_2021_2025_2021_02_indices_savi> ;
     prov:type prov:Collection ;
     prov:wasAttributedTo <https://orcid.org/0000-0003-4718-2959> ;
-    prov:wasDerivedFrom ns1:bap_cogs ;
-    prov:wasGeneratedBy ns1:step1_post_b_bap_stac_metadata .
+    prov:wasDerivedFrom ns2:bap_cogs ;
+    prov:wasGeneratedBy ns2:step1_post_b_bap_stac_metadata .
 
-ns1:bap_cogs a prov:Collection,
+ns2:bap_cogs a prov:Collection,
         prov:Entity ;
     rdfs:label "Best available pixel composites (Cloud Optimized GeoTIFF, EPSG:3857)" ;
     dcterms:format "image/tiff; application=geotiff; profile=cloud-optimized" ;
@@ -111,11 +111,11 @@ ns1:bap_cogs a prov:Collection,
         <https://example.org/data/bap/Sakar_complete_months_2021_2025_2021_02_indices_savi.tif> ;
     prov:type prov:Collection ;
     prov:wasAttributedTo <https://orcid.org/0000-0003-4718-2959> ;
-    prov:wasDerivedFrom ns1:bap_results ;
-    prov:wasGeneratedBy ns1:step1_post_a_bap_reprojection_and_cog_conversion ;
-    ns1:crs "EPSG:3857" .
+    prov:wasDerivedFrom ns2:bap_results ;
+    prov:wasGeneratedBy ns2:step1_post_a_bap_reprojection_and_cog_conversion ;
+    ns2:crs "EPSG:3857" .
 
-ns1:bap_results a prov:Collection,
+ns2:bap_results a prov:Collection,
         prov:Entity ;
     rdfs:label "Best available pixel composites (plain GeoTIFF)" ;
     dcterms:format "image/tiff; application=geotiff" ;
@@ -126,29 +126,29 @@ ns1:bap_results a prov:Collection,
     prov:type prov:Collection ;
     prov:wasAttributedTo <https://orcid.org/0000-0003-4718-2959> ;
     prov:wasDerivedFrom <https://openeo.example.org/collections/SENTINEL2_L2> ;
-    prov:wasGeneratedBy ns1:step1_bap ;
-    ns1:crs "EPSG:32635" .
+    prov:wasGeneratedBy ns2:step1_bap ;
+    ns2:crs "EPSG:32635" .
 
-ns1:openeo_client a prov:Agent,
+ns2:openeo_client a prov:Agent,
         prov:SoftwareAgent,
         schema:SoftwareApplication ;
     rdfs:label "openeo-python-client" ;
-    prov:qualifiedDelegation [ prov:agent ns1:prefect ;
-            prov:hadActivity ns1:step1_bap ] ;
+    prov:qualifiedDelegation [ prov:agent ns2:prefect ;
+            prov:hadActivity ns2:step1_bap ] ;
     prov:type prov:SoftwareAgent,
         schema:SoftwareApplication ;
     schema:softwareVersion "0.31.0" .
 
-ns1:pystac a prov:Agent,
+ns2:pystac a prov:Agent,
         prov:SoftwareAgent,
         schema:SoftwareApplication ;
     rdfs:label "PySTAC" ;
-    prov:actedOnBehalfOf ns1:postprocessing_container ;
+    prov:actedOnBehalfOf ns2:postprocessing_container ;
     prov:type prov:SoftwareAgent,
         schema:SoftwareApplication ;
     schema:softwareVersion "1.10.1" .
 
-ns1:sen_slope_algorithm a prov:Entity,
+ns2:sen_slope_algorithm a prov:Entity,
         prov:Plan,
         schema:SoftwareSourceCode ;
     rdfs:label "Seasonal Sen slope trend estimator" ;
@@ -160,7 +160,7 @@ ns1:sen_slope_algorithm a prov:Entity,
     schema:programmingLanguage "Python" ;
     schema:version "1.2.0" .
 
-ns1:sen_slope_results a prov:Collection,
+ns2:sen_slope_results a prov:Collection,
         prov:Entity ;
     rdfs:label "Seasonal Sen slope results (Cloud Optimized GeoTIFF)" ;
     dcterms:format "image/tiff; application=geotiff; profile=cloud-optimized" ;
@@ -171,44 +171,44 @@ ns1:sen_slope_results a prov:Collection,
     prov:type prov:Collection ;
     prov:wasAttributedTo <https://orcid.org/0000-0003-4718-2959> ;
     prov:wasDerivedFrom <https://example.org/stac/collections/bap> ;
-    prov:wasGeneratedBy ns1:step2_seasonal_sen_slope .
+    prov:wasGeneratedBy ns2:step2_seasonal_sen_slope .
 
-ns1:step1_post_a_bap_reprojection_and_cog_conversion a prov:Activity,
+ns2:step1_post_a_bap_reprojection_and_cog_conversion a prov:Activity,
         <https://w3id.org/ogc/ospd/activity-type/GA018>,
         <https://w3id.org/ogc/ospd/activity-type/cog-conversion> ;
     rdfs:label "Step 1 post-processing a: reproject best available pixel composites to EPSG:3857 and convert them to Cloud Optimized GeoTIFFs" ;
-    dcterms:isPartOf ns1:vegetation_productivity_run ;
+    dcterms:isPartOf ns2:vegetation_productivity_run ;
     prov:endedAtTime "2026-08-21T10:46:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ns1:prefect ],
-        [ prov:agent ns1:gdal ],
-        [ prov:agent ns1:postprocessing_container ;
-            prov:hadPlan ns1:postprocessing_code ] ;
+    prov:qualifiedAssociation [ prov:agent ns2:gdal ],
+        [ prov:agent ns2:postprocessing_container ;
+            prov:hadPlan ns2:postprocessing_code ],
+        [ prov:agent ns2:prefect ] ;
     prov:startedAtTime "2026-08-21T10:42:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/GA018>,
         <https://w3id.org/ogc/ospd/activity-type/cog-conversion> ;
-    prov:used ns1:bap_results ;
-    prov:wasInformedBy ns1:step1_bap ;
-    ns1:targetCrs "EPSG:3857" .
+    prov:used ns2:bap_results ;
+    prov:wasInformedBy ns2:step1_bap ;
+    ns2:targetCrs "EPSG:3857" .
 
-ns1:step1_post_b_bap_stac_metadata a prov:Activity,
+ns2:step1_post_b_bap_stac_metadata a prov:Activity,
         <https://w3id.org/ogc/ospd/activity-type/catalog-export> ;
     rdfs:label "Step 1 post-processing b: create STAC metadata for the best available pixel composites" ;
-    dcterms:isPartOf ns1:vegetation_productivity_run ;
+    dcterms:isPartOf ns2:vegetation_productivity_run ;
     rdfs:comment "Creates STAC collection and items for the COGs and embeds the available provenance information: openEO process graph, processing backend and input parameters." ;
     prov:endedAtTime "2026-08-21T10:49:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ns1:pystac ],
-        [ prov:agent ns1:postprocessing_container ;
-            prov:hadPlan ns1:postprocessing_code ],
-        [ prov:agent ns1:prefect ] ;
+    prov:qualifiedAssociation [ prov:agent ns2:pystac ],
+        [ prov:agent ns2:prefect ],
+        [ prov:agent ns2:postprocessing_container ;
+            prov:hadPlan ns2:postprocessing_code ] ;
     prov:startedAtTime "2026-08-21T10:46:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/catalog-export> ;
-    prov:used ns1:bap_cogs,
-        ns1:bap_process_graph,
-        ns1:workflow_parameters ;
-    prov:wasInformedBy ns1:step1_bap,
-        ns1:step1_post_a_bap_reprojection_and_cog_conversion .
+    prov:used ns2:bap_cogs,
+        ns2:bap_process_graph,
+        ns2:workflow_parameters ;
+    prov:wasInformedBy ns2:step1_bap,
+        ns2:step1_post_a_bap_reprojection_and_cog_conversion .
 
-ns1:postprocessing_code a prov:Entity,
+ns2:postprocessing_code a prov:Entity,
         prov:Plan,
         schema:SoftwareSourceCode ;
     rdfs:label "Post-processing: reprojection, COG conversion and STAC metadata creation" ;
@@ -219,19 +219,19 @@ ns1:postprocessing_code a prov:Entity,
     schema:programmingLanguage "Python" ;
     schema:version "0.6.1" .
 
-ns1:step2_seasonal_sen_slope a prov:Activity,
+ns2:step2_seasonal_sen_slope a prov:Activity,
         <https://w3id.org/ogc/ospd/activity-type/GA017> ;
     rdfs:label "Step 2: Seasonal Sen slope trend analysis" ;
-    dcterms:isPartOf ns1:vegetation_productivity_run ;
+    dcterms:isPartOf ns2:vegetation_productivity_run ;
     prov:endedAtTime "2026-08-21T11:02:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ns1:prefect ],
-        [ prov:agent ns1:sen_slope_container ;
-            prov:hadPlan ns1:sen_slope_algorithm ] ;
+    prov:qualifiedAssociation [ prov:agent ns2:sen_slope_container ;
+            prov:hadPlan ns2:sen_slope_algorithm ],
+        [ prov:agent ns2:prefect ] ;
     prov:startedAtTime "2026-08-21T10:50:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/GA017> ;
     prov:used <https://example.org/stac/collections/bap>,
-        ns1:workflow_parameters ;
-    prov:wasInformedBy ns1:step1_post_b_bap_stac_metadata .
+        ns2:workflow_parameters ;
+    prov:wasInformedBy ns2:step1_post_b_bap_stac_metadata .
 
 <https://openeo.example.org/collections/SENTINEL2_L2> a prov:Collection,
         prov:Entity ;
@@ -243,74 +243,74 @@ ns1:step2_seasonal_sen_slope a prov:Activity,
     dcterms:title "Sentinel-2 L2A surface reflectance" ;
     rdfs:seeAlso <https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel2.html> ;
     prov:type prov:Collection ;
-    ns1:instrument "MSI" ;
-    ns1:mission "Sentinel-2" ;
-    ns1:processingLevel "L2A" ;
-    ns1:revisitTime "5 days" ;
-    ns1:spatialResolution "10 m (B02, B03, B04, B08), 20 m (B05-B07, B8A, B11, B12, SCL), 60 m (B01, B09)" .
+    ns2:instrument "MSI" ;
+    ns2:mission "Sentinel-2" ;
+    ns2:processingLevel "L2A" ;
+    ns2:revisitTime "5 days" ;
+    ns2:spatialResolution "10 m (B02, B03, B04, B08), 20 m (B05-B07, B8A, B11, B12, SCL), 60 m (B01, B09)" .
 
-ns1:bap_process_graph a prov:Entity,
+ns2:bap_process_graph a prov:Entity,
         prov:Plan ;
     rdfs:label "Best available pixel in timeseries over AOI" ;
     dcterms:title "Best available pixel in timeseries over AOI" ;
     prov:type prov:Plan ;
     ns3:processId "bap" .
 
-ns1:postprocessing_container a prov:Agent,
+ns2:postprocessing_container a prov:Agent,
         prov:SoftwareAgent,
-        ns1:Container ;
+        ns2:Container ;
     rdfs:label "Post-processing container" ;
-    prov:actedOnBehalfOf ns1:prefect ;
+    prov:actedOnBehalfOf ns2:prefect ;
     prov:type prov:SoftwareAgent,
-        ns1:Container ;
-    ns1:baseImage "ecco-algorithm-base:1.1.0" ;
-    ns1:containerImage "ghcr.io/example-org/ecco-postprocessing:0.6.1" .
+        ns2:Container ;
+    ns2:baseImage "ecco-algorithm-base:1.1.0" ;
+    ns2:containerImage "ghcr.io/example-org/ecco-postprocessing:0.6.1" .
 
-ns1:step1_bap a prov:Activity,
+ns2:step1_bap a prov:Activity,
         ns3:BatchJob,
         <https://w3id.org/ogc/ospd/activity-type/GA016> ;
     rdfs:label "Step 1: Best available pixel composites" ;
-    dcterms:isPartOf ns1:vegetation_productivity_run ;
+    dcterms:isPartOf ns2:vegetation_productivity_run ;
     prov:endedAtTime "2026-08-21T10:42:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ns1:prefect ],
-        [ prov:agent ns1:openeo_client ;
-            prov:hadPlan ns1:bap_process_graph ],
-        [ prov:agent ns1:openeo_backend ;
-            prov:hadPlan ns1:bap_process_graph ] ;
+    prov:qualifiedAssociation [ prov:agent ns2:openeo_backend ;
+            prov:hadPlan ns2:bap_process_graph ],
+        [ prov:agent ns2:prefect ],
+        [ prov:agent ns2:openeo_client ;
+            prov:hadPlan ns2:bap_process_graph ] ;
     prov:startedAtTime "2026-08-21T10:00:10+00:00"^^xsd:dateTime ;
     prov:type ns3:BatchJob,
         <https://w3id.org/ogc/ospd/activity-type/GA016> ;
-    prov:used ns1:workflow_parameters,
+    prov:used ns2:workflow_parameters,
         <https://openeo.example.org/collections/SENTINEL2_L2> ;
     ns3:jobId "j-2608251100" .
 
-ns1:vegetation_productivity_run a prov:Activity,
+ns2:vegetation_productivity_run a prov:Activity,
         <https://w3id.org/ogc/rim/activity-type/WorkflowRun> ;
     rdfs:label "Vegetation productivity trend workflow run" ;
     prov:endedAtTime "2026-08-21T11:07:00+00:00"^^xsd:dateTime ;
     prov:generated <https://example.org/stac/collections/sen> ;
-    prov:qualifiedAssociation [ prov:agent ns1:prefect ;
-            prov:hadPlan ns1:vegetation_productivity_flow ] ;
+    prov:qualifiedAssociation [ prov:agent ns2:prefect ;
+            prov:hadPlan ns2:vegetation_productivity_flow ] ;
     prov:startedAtTime "2026-08-21T10:00:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/rim/activity-type/WorkflowRun> ;
-    prov:used ns1:workflow_parameters,
+    prov:used ns2:workflow_parameters,
         <https://openeo.example.org/collections/SENTINEL2_L2> ;
-    ns1:prefectFlowRunId "3f6a1c2e-8b4d-4e7a-9c1f-5d2b7e8a9f01" .
+    ns2:prefectFlowRunId "3f6a1c2e-8b4d-4e7a-9c1f-5d2b7e8a9f01" .
 
-ns1:workflow_parameters a prov:Entity,
-        ns1:ProcessInputs ;
+ns2:workflow_parameters a prov:Entity,
+        ns2:ProcessInputs ;
     rdfs:label "Input parameters of the vegetation productivity trend workflow" ;
     dcterms:title "Input parameters of the vegetation productivity trend workflow" ;
-    prov:type ns1:ProcessInputs ;
-    ns1:bands "B04",
+    prov:type ns2:ProcessInputs ;
+    ns2:bands "B04",
         "B08",
         "SCL" ;
-    ns1:bbox ( 2.645329e+01 4.185697e+01 2.657929e+01 4.19826e+01 ) ;
-    ns1:endDate "2025-12-31" ;
-    ns1:seasonLength 12 ;
-    ns1:significanceLevel 5e-02 ;
-    ns1:startDate "2021-01-01" ;
-    ns1:vegetationIndex "SAVI" .
+    ns2:bbox ( 2.645329e+01 4.185697e+01 2.657929e+01 4.19826e+01 ) ;
+    ns2:endDate "2025-12-31" ;
+    ns2:seasonLength 12 ;
+    ns2:significanceLevel 5e-02 ;
+    ns2:startDate "2021-01-01" ;
+    ns2:vegetationIndex "SAVI" .
 
 <https://orcid.org/0000-0003-4718-2959> a prov:Agent,
         prov:Person ;
@@ -318,7 +318,7 @@ ns1:workflow_parameters a prov:Entity,
     prov:type prov:Person ;
     schema:identifier "https://orcid.org/0000-0003-4718-2959" .
 
-ns1:prefect a prov:Agent,
+ns2:prefect a prov:Agent,
         prov:SoftwareAgent,
         schema:SoftwareApplication,
         <https://w3id.org/ogc/rim/activity-type/WorkflowRunner> ;

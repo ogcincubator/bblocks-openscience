@@ -50,6 +50,11 @@ paths:
                   x-bblocks-extension-source: ogc.api.processes.v1.schemas.results
                   x-bblocks-extension-target: ogc.osc.api-profiles.processes.sample-implementation.schemas.buffer-geometry.outputSchema
           description: The results of a job.
+          x-bblocks-metadata:
+            itemIdentifier: ogc.api.processes.v1.responses.Results
+            register: https://ogcincubator.github.io/bblocks-ogcapi-processes/build/register.json
+            version: '0.1'
+            dateOfLastChange: '2025-10-22'
         404:
           $ref: https://ogcincubator.github.io/bblocks-ogcapi-processes/build/annotated/api/processes/v1/responses/NotFound/schema.yaml
         500:

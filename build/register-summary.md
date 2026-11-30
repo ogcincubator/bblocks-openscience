@@ -56,11 +56,11 @@ Ontology describing the Common Workflow Language (CWL) model
 
 Activity and entity types emitted by the RSS-Hydro Model of Models flood workflow, as subclasses of prov:Activity and prov:Entity.
 
-### `ogc.osc.prov-profiles.aganitha-ndvi` — Geospatial Processing Step Provenance
+### `ogc.osc.prov-profiles.aganitha-drought` — Aganitha Drought Pipeline Provenance
 
 **Type:** schema
 
-A profile of the PROV-O building block constrained to the description of a single geospatial processing step, with a required link to a registered process type.
+A profile of the Registered Processing Step for the Aganitha drought-monitoring pipeline: each step records its inputs, outputs and input roles, and a whole-run record lists the inputs that no step generated and the final outputs.
 
 ### `ogc.osc.prov-profiles.workflow-graph` — Workflow Provenance Graph
 

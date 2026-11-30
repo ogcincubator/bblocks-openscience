@@ -1,7 +1,7 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <https://rss-hydro.lu/ns/mom/> .
-@prefix ns2: <http://purl.org/net/p-plan#> .
+@prefix ns1: <http://purl.org/net/p-plan#> .
+@prefix ns2: <https://rss-hydro.lu/ns/mom/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -11,7 +11,7 @@
     rdfs:label "GFMS per-watershed aggregation" ;
     dcterms:isPartOf <https://example.org/mom/run/2026030200/workflow-run> ;
     dcterms:type <https://w3id.org/ogc/ospd/activity-type/ZonalStatistics> ;
-    ns2:correspondsToStep ns1:workflow-aggregation ;
+    ns1:correspondsToStep ns2:workflow-aggregation ;
     prov:endedAtTime "2026-03-02T01:05:41+00:00"^^xsd:dateTime ;
     prov:generated <https://example.org/mom/run/2026030200/gfms-aggregates> ;
     prov:startedAtTime "2026-03-02T01:05:33+00:00"^^xsd:dateTime ;
@@ -28,8 +28,8 @@
     dcterms:hasVersion "0.0.1-alpha" ;
     dcterms:isPartOf <https://example.org/mom/run/2026030200/mom> ;
     prov:type prov:Entity ;
-    ns1:gfmsDurationAreaThresholdKm2 50 ;
-    ns1:gfmsMinFileSizeBytes 1000000 .
+    ns2:gfmsDurationAreaThresholdKm2 50 ;
+    ns2:gfmsMinFileSizeBytes 1000000 .
 
 <https://example.org/mom/run/2026030200/attributes-clean> a prov:Entity ;
     rdfs:label "GFMS_MoM/Attributes_Clean_20260302.csv" ;
@@ -49,7 +49,7 @@
     rdfs:label "Final alert" ;
     dcterms:isPartOf <https://example.org/mom/run/2026030200/workflow-run> ;
     dcterms:type <https://w3id.org/ogc/ospd/activity-type/ScoringAndProgressTracking> ;
-    ns2:correspondsToStep ns1:workflow-final-alert ;
+    ns1:correspondsToStep ns2:workflow-final-alert ;
     prov:endedAtTime "2026-03-02T01:12:52+00:00"^^xsd:dateTime ;
     prov:generated <https://example.org/mom/run/2026030200/final-alert-output> ;
     prov:startedAtTime "2026-03-02T01:12:48+00:00"^^xsd:dateTime ;
@@ -80,16 +80,16 @@
     prov:generatedAtTime "2026-03-02T00:58:10+00:00"^^xsd:dateTime ;
     prov:type prov:Entity ;
     prov:wasAttributedTo <https://example.org/mom/run/2026030200/ecmwf> ;
-    ns1:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "GloFAS" ;
-    ns1:glofasNodataValue -9999 .
+    ns2:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "GloFAS" ;
+    ns2:glofasNodataValue -9999 .
 
 <https://example.org/mom/run/2026030200/hazard-parameters> a prov:Entity ;
     rdfs:label "GloFAS + GFMS hazard score accumulation parameters" ;
     dcterms:hasVersion "0.0.1-alpha" ;
     dcterms:isPartOf <https://example.org/mom/run/2026030200/mom> ;
     prov:type prov:Entity ;
-    ns1:gfmsDurationAreaThresholdKm2 50 .
+    ns2:gfmsDurationAreaThresholdKm2 50 .
 
 <https://example.org/mom/run/2026030200/source-1-data> a prov:Entity ;
     rdfs:label "Source 1 grid, cycle 2026030118" ;
@@ -98,8 +98,8 @@
     prov:generatedAtTime "2026-03-01T23:47:05+00:00"^^xsd:dateTime ;
     prov:type prov:Entity ;
     prov:wasAttributedTo <https://example.org/mom/run/2026030200/provider-1> ;
-    ns1:dataTime "2026-03-01T18:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "Source 1" .
+    ns2:dataTime "2026-03-01T18:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "Source 1" .
 
 <https://example.org/mom/run/2026030200/source-2-data> a prov:Entity ;
     rdfs:label "Source 2 grid 20260228" ;
@@ -108,15 +108,15 @@
     prov:generatedAtTime "2026-03-01T02:10:44+00:00"^^xsd:dateTime ;
     prov:type prov:Entity ;
     prov:wasAttributedTo <https://example.org/mom/run/2026030200/provider-1> ;
-    ns1:dataTime "2026-02-28T00:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "Source 2" .
+    ns2:dataTime "2026-02-28T00:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "Source 2" .
 
 <https://example.org/mom/run/2026030200/umd> a prov:Agent,
         prov:Organization ;
     rdfs:label "University of Maryland (GFMS)" ;
     prov:type prov:Organization .
 
-ns1:workflow a prov:Entity,
+ns2:workflow a prov:Entity,
         prov:Plan,
         <https://w3id.org/ogc/rim/activity-type/WorkflowPlan> ;
     rdfs:label "Model of Models flood workflow" ;
@@ -145,9 +145,9 @@ ns1:workflow a prov:Entity,
     prov:generatedAtTime "2026-03-02T01:05:32+00:00"^^xsd:dateTime ;
     prov:type prov:Entity ;
     prov:wasAttributedTo <https://example.org/mom/run/2026030200/umd> ;
-    ns1:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "GFMS" ;
-    ns1:gfmsNodataValue -9999 .
+    ns2:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "GFMS" ;
+    ns2:gfmsNodataValue -9999 .
 
 <https://example.org/mom/run/2026030200/gfms-summary> a prov:Entity ;
     rdfs:label "GFMS_summary/Flood_byStor_2026030200.csv (duration recalculated)" ;
@@ -157,16 +157,16 @@ ns1:workflow a prov:Entity,
     prov:wasDerivedFrom <https://example.org/mom/run/2026030200/gfms-aggregates>,
         <https://example.org/mom/run/2026030200/gfms-summary-prev> ;
     prov:wasGeneratedBy <https://example.org/mom/run/2026030200/hazard> ;
-    ns1:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "GFMS" .
+    ns2:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "GFMS" .
 
 <https://example.org/mom/run/2026030200/gfms-summary-prev> a prov:Entity ;
     rdfs:label "GFMS_summary/Flood_byStor_2026030121.csv" ;
     dcterms:format "text/csv" ;
     prov:generatedAtTime "2026-03-01T01:07:12+00:00"^^xsd:dateTime ;
     prov:type prov:Entity ;
-    ns1:dataTime "2026-03-01T21:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "GFMS" .
+    ns2:dataTime "2026-03-01T21:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "GFMS" .
 
 <https://example.org/mom/run/2026030200/glofas-points> a prov:Entity ;
     rdfs:label "GLOFAS/threspoints_2026030200.csv" ;
@@ -174,9 +174,9 @@ ns1:workflow a prov:Entity,
     prov:generatedAtTime "2026-03-02T00:58:12+00:00"^^xsd:dateTime ;
     prov:type prov:Entity ;
     prov:wasDerivedFrom <https://example.org/mom/run/2026030200/glofas-txt> ;
-    ns1:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "GloFAS" ;
-    ns1:glofasNodataValue -9999 .
+    ns2:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "GloFAS" ;
+    ns2:glofasNodataValue -9999 .
 
 <https://example.org/mom/run/2026030200/provider-1> a prov:Agent,
         prov:Organization ;
@@ -191,24 +191,24 @@ ns1:workflow a prov:Entity,
     prov:type prov:Entity .
 
 <https://example.org/mom/run/2026030200/source-1-score> a prov:Entity,
-        ns1:HazardScore ;
+        ns2:HazardScore ;
     rdfs:label "Source 1 hazard scores, cycle 2026030118" ;
     dcterms:format "text/csv" ;
     prov:generatedAtTime "2026-03-02T00:52:19+00:00"^^xsd:dateTime ;
-    prov:type ns1:HazardScore ;
+    prov:type ns2:HazardScore ;
     prov:wasDerivedFrom <https://example.org/mom/run/2026030200/source-1-data> ;
-    ns1:dataTime "2026-03-01T18:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "Source 1" .
+    ns2:dataTime "2026-03-01T18:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "Source 1" .
 
 <https://example.org/mom/run/2026030200/source-2-score> a prov:Entity,
-        ns1:HazardScore ;
+        ns2:HazardScore ;
     rdfs:label "Source 2 hazard scores 20260228" ;
     dcterms:format "text/csv" ;
     prov:generatedAtTime "2026-03-01T04:12:30+00:00"^^xsd:dateTime ;
-    prov:type ns1:HazardScore ;
+    prov:type ns2:HazardScore ;
     prov:wasDerivedFrom <https://example.org/mom/run/2026030200/source-2-data> ;
-    ns1:dataTime "2026-02-28T00:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "Source 2" .
+    ns2:dataTime "2026-02-28T00:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "Source 2" .
 
 <https://example.org/mom/run/2026030200/watersheds> a prov:Entity ;
     rdfs:label "Watershed_pfaf_id.shp" ;
@@ -216,7 +216,7 @@ ns1:workflow a prov:Entity,
     dcterms:hasVersion "0.0.0" ;
     prov:generatedAtTime "2026-01-15T00:00:00+00:00"^^xsd:dateTime ;
     prov:type prov:Entity ;
-    ns1:watershedFingerprint "a09161ac707ef1d0355e92e730c8fe31e127149b803321bc988b3232058eea17" .
+    ns2:watershedFingerprint "a09161ac707ef1d0355e92e730c8fe31e127149b803321bc988b3232058eea17" .
 
 <https://example.org/mom/run/2026030200/weights> a prov:Entity ;
     rdfs:label "data/GFMS_Weightage.csv" ;
@@ -233,15 +233,15 @@ ns1:workflow a prov:Entity,
     prov:wasDerivedFrom <https://example.org/mom/run/2026030200/gfms-bin>,
         <https://example.org/mom/run/2026030200/watersheds> ;
     prov:wasGeneratedBy <https://example.org/mom/run/2026030200/aggregation> ;
-    ns1:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "GFMS" .
+    ns2:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "GFMS" .
 
 <https://example.org/mom/run/2026030200/hazard> a prov:Activity,
         <https://w3id.org/ogc/ospd/activity-type/WeightedScoringAndClassification> ;
     rdfs:label "GloFAS + GFMS hazard score accumulation" ;
     dcterms:isPartOf <https://example.org/mom/run/2026030200/workflow-run> ;
     dcterms:type <https://w3id.org/ogc/ospd/activity-type/WeightedScoringAndClassification> ;
-    ns2:correspondsToStep ns1:workflow-hazard-accumulation ;
+    ns1:correspondsToStep ns2:workflow-hazard-accumulation ;
     prov:endedAtTime "2026-03-02T01:12:47+00:00"^^xsd:dateTime ;
     prov:generated <https://example.org/mom/run/2026030200/attributes-clean>,
         <https://example.org/mom/run/2026030200/final-attributes>,
@@ -265,7 +265,7 @@ ns1:workflow a prov:Entity,
     prov:endedAtTime "2026-03-02T01:12:52+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent <https://example.org/mom/run/2026030200/mom> ;
-            prov:hadPlan ns1:workflow ] ;
+            prov:hadPlan ns2:workflow ] ;
     prov:startedAtTime "2026-03-02T01:05:33+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/rim/activity-type/WorkflowRun> ;
     prov:wasAssociatedWith <https://example.org/mom/run/2026030200/mom>,
@@ -273,19 +273,19 @@ ns1:workflow a prov:Entity,
         <https://example.org/mom/run/2026030200/server> .
 
 <https://example.org/mom/run/2026030200/final-attributes> a prov:Entity,
-        ns1:HazardScore ;
+        ns2:HazardScore ;
     rdfs:label "GFMS_MoM/Final_Attributes_20260302.csv" ;
     dcterms:format "text/csv" ;
     prov:generatedAtTime "2026-03-02T01:12:47+00:00"^^xsd:dateTime ;
-    prov:type ns1:HazardScore ;
+    prov:type ns2:HazardScore ;
     prov:wasDerivedFrom <https://example.org/mom/run/2026030200/attributes>,
         <https://example.org/mom/run/2026030200/gfms-summary>,
         <https://example.org/mom/run/2026030200/glofas-points>,
         <https://example.org/mom/run/2026030200/resilience>,
         <https://example.org/mom/run/2026030200/weights> ;
     prov:wasGeneratedBy <https://example.org/mom/run/2026030200/hazard> ;
-    ns1:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
-    ns1:dataType "GFMS",
+    ns2:dataTime "2026-03-02T00:00:00+00:00"^^xsd:dateTime ;
+    ns2:dataType "GFMS",
         "GloFAS" .
 
 <https://example.org/mom/run/2026030200/rss-hydro> a prov:Agent,

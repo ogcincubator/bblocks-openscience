@@ -217,12 +217,12 @@
   "abstract": "Building Blocks for FAIR Open Science - profiles of OGC API Processes and various metadata standards to support open, transparent, interoperable and reproducible scientific workflows..\n",
   "description": "This repository is initially aimed to support the [Open Science Persistent Demonstrator](https://www.ogc.org/initiatives/open-science/) pilot, but may be further developed as a set of standards with appropriate working group governance.\n",
   "sparqlEndpoint": "https://defs-dev.opengis.net/fuseki/query",
-  "modified": "2026-11-30T11:12:28.558916",
+  "modified": "2026-11-30T11:56:12.498488",
   "tooling": {
     "bblocks-postprocess": {
-      "commitId": "\"9d45fe231ef0796be68084520c3aeac01c156375",
-      "shortCommitId": "\"9d45fe",
-      "date": "2026-11-30T11:09:24+00:00\""
+      "commitId": "93d81e4c6ce1e9d6f3e8f2d6280ccfef2b790574",
+      "shortCommitId": "93d81e4",
+      "date": "2026-11-30T11:51:49+00:00"
     }
   },
   "gitRepository": "https://github.com/ogcincubator/bblocks-openscience",
@@ -1089,11 +1089,11 @@
       }
     },
     {
-      "itemIdentifier": "ogc.osc.prov-profiles.aganitha-ndvi",
-      "name": "Geospatial Processing Step Provenance",
+      "itemIdentifier": "ogc.osc.prov-profiles.aganitha-drought",
+      "name": "Aganitha Drought Pipeline Provenance",
       "highlighted": true,
       "group": "PROV profile",
-      "abstract": "A profile of the PROV-O building block constrained to the description of a single geospatial processing step, with a required link to a registered process type.",
+      "abstract": "A profile of the Registered Processing Step for the Aganitha drought-monitoring pipeline: each step records its inputs, outputs and input roles, and a whole-run record lists the inputs that no step generated and the final outputs.",
       "status": "under-development",
       "dateTimeAddition": "2026-08-05T00:00:00Z",
       "itemClass": "schema",
@@ -1133,29 +1133,29 @@
       "dateOfLastChange": "2026-11-30",
       "schema": [
         {
-          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/prov-profiles/aganitha-ndvi/schema.yaml",
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/prov-profiles/aganitha-drought/schema.yaml",
           "prof:hasRole": "role:schema",
           "dct:format": "application/yaml",
           "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
         },
         {
-          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/prov-profiles/aganitha-ndvi/schema.json",
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/prov-profiles/aganitha-drought/schema.json",
           "prof:hasRole": "role:schema",
           "dct:format": "application/json",
           "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
         }
       ],
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-openscience/_sources/prov-profiles/aganitha-ndvi/schema.yaml",
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-openscience/_sources/prov-profiles/aganitha-drought/schema.yaml",
       "ldContext": {
-        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/prov-profiles/aganitha-ndvi/context.jsonld",
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/prov-profiles/aganitha-drought/context.jsonld",
         "prof:hasRole": "role:mapping",
         "dct:format": "application/ld+json",
         "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
       },
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/prov-profiles/aganitha-ndvi/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-openscience/_sources/prov-profiles/aganitha-ndvi/",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/prov-profiles/aganitha-drought/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-openscience/_sources/prov-profiles/aganitha-drought/",
       "validationPassed": true,
-      "testOutputs": "https://github.com/ogcincubator/bblocks-openscience/blob/master/build/tests/osc/prov-profiles/aganitha-ndvi/",
+      "testOutputs": "https://github.com/ogcincubator/bblocks-openscience/blob/master/build/tests/osc/prov-profiles/aganitha-drought/",
       "transforms": [
         {
           "id": "prov-type-to-rdf-type",
@@ -1220,25 +1220,25 @@
       "documentation": {
         "markdown": {
           "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-openscience/build/generateddocs/markdown/osc/prov-profiles/aganitha-ndvi/index.md"
+          "url": "https://ogcincubator.github.io/bblocks-openscience/build/generateddocs/markdown/osc/prov-profiles/aganitha-drought/index.md"
         },
         "json-full": {
           "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-openscience/build/generateddocs/json-full/osc/prov-profiles/aganitha-ndvi/index.json"
+          "url": "https://ogcincubator.github.io/bblocks-openscience/build/generateddocs/json-full/osc/prov-profiles/aganitha-drought/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-openscience/bblock/ogc.osc.prov-profiles.aganitha-ndvi"
+          "url": "https://ogcincubator.github.io/bblocks-openscience/bblock/ogc.osc.prov-profiles.aganitha-drought"
         }
       },
-      "@id": "bblocks://ogc.osc.prov-profiles.aganitha-ndvi",
+      "@id": "bblocks://ogc.osc.prov-profiles.aganitha-drought",
       "@type": [
         "bblocks:Schema",
         "skos:Concept",
         "dcat:Dataset",
         "bblocks:BBlock"
       ],
-      "skos:prefLabel": "Geospatial Processing Step Provenance",
+      "skos:prefLabel": "Aganitha Drought Pipeline Provenance",
       "openAPIDocument": null,
       "ontology": null,
       "isDescribedBy": null,
@@ -3023,7 +3023,7 @@
       "@id": "bblocks://ogc.osc.prov-examples.rss-hydro.ontology.activities"
     },
     {
-      "@id": "bblocks://ogc.osc.prov-profiles.aganitha-ndvi"
+      "@id": "bblocks://ogc.osc.prov-profiles.aganitha-drought"
     },
     {
       "@id": "bblocks://ogc.osc.prov-profiles.workflow-graph"

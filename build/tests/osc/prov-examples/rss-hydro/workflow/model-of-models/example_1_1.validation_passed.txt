@@ -1,5 +1,5 @@
 Validation report for ogc.osc.prov-examples.rss-hydro.workflow.model-of-models - Model of Models workflow
-Generated 2026-11-30T11:13:03.651204+00:00
+Generated 2026-11-30T11:56:59.758201+00:00
 === Files ===
 Using example.json from examples
 JSON-LD context is present - uplifting
@@ -13,79 +13,79 @@ Validation passed
 
 === SHACL ===
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
- - https://www.w3.org/ns/prov-o
  - /github/workspace/_sources/prov-examples/rss-hydro/ontology/activities/ontology.ttl
+ - https://www.w3.org/ns/prov-o
 Validation result for _sources/prov-examples/rss-hydro/workflow/model-of-models/rules.shacl: no results
 Focus nodes for _sources/prov-examples/rss-hydro/workflow/model-of-models/rules.shacl:
- - Shape <https://rss-hydro.lu/ns/mom/rules/#finalAlertUsedAccumulatedScore>: run:source-1-data,run:final-alert,run:viirs-data,run:resilience,run:workflow-run,run:viirs-score,run:noaa,run:source-2-score,run:final-alert-prev,run:ecmwf,run:source-2-data,mom:workflow,run:rss-hydro,run:glofas-points,run:weights,run:watersheds,run:aggregation,run:hazard-parameters,run:mom,run:gfms-summary-prev,run:gfms-summary,run:attributes,run:gfms-aggregates,run:admin-centroids,run:provider-1,run:source-1-score,run:attributes-clean,run:umd,run:aggregation-parameters,run:server,run:final-alert-output,run:glofas-txt,run:final-attributes,run:gfms-bin,run:hazard
- - Shape <https://rss-hydro.lu/ns/mom/rules/#hazardAccumulationUsedAggregate>/sh:or/rdf:first/sh:not: *none*
- - Shape <https://rss-hydro.lu/ns/mom/rules/#hazardAccumulationUsedAggregate>/sh:or/rdf:first: *none*
+ - Shape <https://rss-hydro.lu/ns/mom/rules/#hazardAccumulationUsedAggregate>: run:aggregation-parameters,run:viirs-data,run:rss-hydro,run:watersheds,run:glofas-points,run:weights,run:hazard-parameters,run:source-1-data,run:viirs-score,run:admin-centroids,run:aggregation,run:provider-1,run:gfms-summary-prev,run:mom,run:attributes,run:noaa,run:source-1-score,run:hazard,mom:workflow,run:glofas-txt,run:umd,run:source-2-score,run:final-alert-prev,run:final-alert,run:resilience,run:gfms-aggregates,run:ecmwf,run:server,run:final-attributes,run:final-alert-output,run:gfms-bin,run:source-2-data,run:attributes-clean,run:workflow-run,run:gfms-summary
  - Shape <https://rss-hydro.lu/ns/mom/rules/#finalAlertUsedAccumulatedScore>/sh:or/rdf:first/sh:not: *none*
- - Shape _:n2041e3600a7f4cefacbf2afd8acd2ec6b6: *none*
- - Shape <https://rss-hydro.lu/ns/mom/rules/#finalAlertUsedAccumulatedScore>/sh:or/rdf:first: *none*
- - Shape _:n2041e3600a7f4cefacbf2afd8acd2ec6b17: *none*
+ - Shape <https://rss-hydro.lu/ns/mom/rules/#hazardAccumulationUsedAggregate>/sh:or/rdf:first: *none*
  - Shape <https://rss-hydro.lu/ns/mom/rules/#finalAlertUsedAccumulatedScore>/sh:or/rdf:rest/rdf:first: *none*
- - Shape <https://rss-hydro.lu/ns/mom/rules/#hazardAccumulationUsedAggregate>: run:source-1-data,run:final-alert,run:viirs-data,run:resilience,run:workflow-run,run:viirs-score,run:noaa,run:source-2-score,run:final-alert-prev,run:ecmwf,run:source-2-data,mom:workflow,run:rss-hydro,run:glofas-points,run:weights,run:watersheds,run:aggregation,run:hazard-parameters,run:mom,run:gfms-summary-prev,run:gfms-summary,run:attributes,run:gfms-aggregates,run:admin-centroids,run:provider-1,run:source-1-score,run:attributes-clean,run:umd,run:aggregation-parameters,run:server,run:final-alert-output,run:glofas-txt,run:final-attributes,run:gfms-bin,run:hazard
- - Shape <https://rss-hydro.lu/ns/mom/rules/#hazardScoreDerivedFromDatedData>: run:source-1-data,run:final-alert,run:viirs-data,run:resilience,run:workflow-run,run:viirs-score,run:noaa,run:source-2-score,run:final-alert-prev,run:ecmwf,run:source-2-data,mom:workflow,run:rss-hydro,run:glofas-points,run:weights,run:watersheds,run:aggregation,run:hazard-parameters,run:mom,run:gfms-summary-prev,run:gfms-summary,run:attributes,run:gfms-aggregates,run:admin-centroids,run:provider-1,run:source-1-score,run:attributes-clean,run:umd,run:aggregation-parameters,run:server,run:final-alert-output,run:glofas-txt,run:final-attributes,run:gfms-bin,run:hazard
+ - Shape <https://rss-hydro.lu/ns/mom/rules/#hazardAccumulationUsedAggregate>/sh:or/rdf:first/sh:not: *none*
+ - Shape <https://rss-hydro.lu/ns/mom/rules/#hazardScoreDerivedFromDatedData>: run:aggregation-parameters,run:viirs-data,run:rss-hydro,run:watersheds,run:glofas-points,run:weights,run:hazard-parameters,run:source-1-data,run:viirs-score,run:admin-centroids,run:aggregation,run:provider-1,run:gfms-summary-prev,run:mom,run:attributes,run:noaa,run:source-1-score,run:hazard,mom:workflow,run:glofas-txt,run:umd,run:source-2-score,run:final-alert-prev,run:final-alert,run:resilience,run:gfms-aggregates,run:ecmwf,run:server,run:final-attributes,run:final-alert-output,run:gfms-bin,run:source-2-data,run:attributes-clean,run:workflow-run,run:gfms-summary
+ - Shape <https://rss-hydro.lu/ns/mom/rules/#finalAlertUsedAccumulatedScore>/sh:or/rdf:first: *none*
+ - Shape <https://rss-hydro.lu/ns/mom/rules/#finalAlertUsedAccumulatedScore>: run:aggregation-parameters,run:viirs-data,run:rss-hydro,run:watersheds,run:glofas-points,run:weights,run:hazard-parameters,run:source-1-data,run:viirs-score,run:admin-centroids,run:aggregation,run:provider-1,run:gfms-summary-prev,run:mom,run:attributes,run:noaa,run:source-1-score,run:hazard,mom:workflow,run:glofas-txt,run:umd,run:source-2-score,run:final-alert-prev,run:final-alert,run:resilience,run:gfms-aggregates,run:ecmwf,run:server,run:final-attributes,run:final-alert-output,run:gfms-bin,run:source-2-data,run:attributes-clean,run:workflow-run,run:gfms-summary
+ - Shape _:nf85aeaf24ecc45eb89886790e4bcf9ceb17: *none*
  - Shape <https://rss-hydro.lu/ns/mom/rules/#hazardAccumulationUsedAggregate>/sh:or/rdf:rest/rdf:first: *none*
+ - Shape _:nf85aeaf24ecc45eb89886790e4bcf9ceb6: *none*
 
 Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:
- - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: run:attributes,run:source-1-data,run:gfms-aggregates,run:viirs-data,run:resilience,run:admin-centroids,run:viirs-score,run:source-1-score,run:source-2-score,run:final-alert-prev,run:source-2-data,mom:workflow,run:attributes-clean,run:aggregation-parameters,run:final-alert-output,run:glofas-points,run:weights,run:watersheds,run:glofas-txt,run:final-attributes,run:hazard-parameters,run:gfms-bin,run:gfms-summary-prev,run:gfms-summary
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
- - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: run:workflow-run,run:aggregation,run:final-alert,run:hazard
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: run:final-alert,run:hazard,run:workflow-run,run:aggregation
+ - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: run:aggregation-parameters,run:viirs-data,run:source-1-score,mom:workflow,run:glofas-txt,run:source-2-score,run:watersheds,run:glofas-points,run:final-alert-prev,run:weights,run:attributes-clean,run:resilience,run:hazard-parameters,run:gfms-aggregates,run:source-1-data,run:viirs-score,run:admin-centroids,run:final-attributes,run:final-alert-output,run:gfms-summary-prev,run:attributes,run:gfms-bin,run:source-2-data,run:gfms-summary
+ - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
  - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
 
 === End SHACL ===
 

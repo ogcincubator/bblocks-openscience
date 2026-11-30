@@ -3,12 +3,12 @@
   "name": "Common Workflow Language Profile of PROV",
   "abstract": "This is a test of the generic PROV building block using the CWL profile of PROV",
   "description": "[CWL (Common Workflow Language)](https://github.com/common-workflow-language/cwl-v1.2) is a scientific workflow description approach.\n[CWLPROV](https://github.com/common-workflow-language/cwlprov) is a profile of the W3C PROV to describe workflows using a standard encoding.\n\nThis bblock is an initial test that the PROV schema can be extended to support such a profile.\n",
-  "modified": "2026-09-28T21:03:00.846347",
+  "modified": "2026-11-30T11:35:10.780975",
   "tooling": {
     "bblocks-postprocess": {
-      "commitId": "\"6411aed037da38c6d9079d9350eca33d004a4d0c",
-      "shortCommitId": "\"6411ae",
-      "date": "2026-09-23T12:30:49+00:00\""
+      "commitId": "\"9d45fe231ef0796be68084520c3aeac01c156375",
+      "shortCommitId": "\"9d45fe",
+      "date": "2026-11-30T11:09:24+00:00\""
     }
   },
   "gitRepository": "https://github.com/ogcincubator/prov-cwl",
@@ -40,9 +40,9 @@
         "bblocks://ogc.ogc-utils.prov"
       ],
       "dependsOn": [
-        "bblocks://ogc.ogc-utils.prov.w3c-prov-jsonld",
         "bblocks://ogc.cwl.v1_2_1.CWL",
-        "bblocks://ogc.ogc-utils.prov"
+        "bblocks://ogc.ogc-utils.prov",
+        "bblocks://ogc.ogc-utils.prov.w3c-prov-jsonld"
       ],
       "hasFormat": [
         "ogc.profiles.prov.cwl.turtle"
@@ -69,7 +69,7 @@
       "sourceLdContext": "https://ogcincubator.github.io/prov-cwl/_sources/provenance/context.jsonld",
       "resolvedSchemaProperties": "https://ogcincubator.github.io/prov-cwl/build/annotated/profiles/prov/cwl/provenance/resolvedProperties.json",
       "sourceFiles": "https://ogcincubator.github.io/prov-cwl/_sources/provenance/",
-      "validationPassed": true,
+      "validationPassed": false,
       "testOutputs": "https://github.com/ogcincubator/prov-cwl/blob/master/build/tests/profiles/prov/cwl/provenance/",
       "documentation": {
         "markdown": {
@@ -100,8 +100,8 @@
         "bblocks://ogc.ogc-utils.prov.w3c-prov-rdf"
       ],
       "dependsOn": [
-        "bblocks://ogc.ogc-utils.prov.w3c-prov-rdf",
-        "bblocks://ogc.cwl.v1_2_1.CWL"
+        "bblocks://ogc.cwl.v1_2_1.CWL",
+        "bblocks://ogc.ogc-utils.prov.w3c-prov-rdf"
       ],
       "hasFormat": [
         "ogc.profiles.prov.cwl.provenance"
