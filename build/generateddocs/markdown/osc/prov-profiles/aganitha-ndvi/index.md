@@ -349,10 +349,10 @@ Combination of two condition indices under fixed weights. Both inputs share the 
     rdfs:label "Compose combined drought severity index" ;
     prov:generated <urn:aganitha:dataset:cdsi> ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:aganitha:dataset:vci> ;
+            prov:entity <urn:aganitha:dataset:smdi> ;
             prov:hadRole <https://example.org/ospd/roles/indexComponent> ],
         [ a prov:Usage ;
-            prov:entity <urn:aganitha:dataset:smdi> ;
+            prov:entity <urn:aganitha:dataset:vci> ;
             prov:hadRole <https://example.org/ospd/roles/indexComponent> ] ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/index-composition> ;
     prov:used <urn:aganitha:dataset:smdi>,
@@ -442,11 +442,11 @@ Assignment of continuous index values to discrete classes. The class scheme is a
     rdfs:label "Classify drought severity" ;
     prov:generated <urn:aganitha:dataset:drought-classes> ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:aganitha:scheme:drought-severity-classes> ;
-            prov:hadRole <https://example.org/ospd/roles/classificationScheme> ],
-        [ a prov:Usage ;
             prov:entity <urn:aganitha:dataset:cdsi> ;
-            prov:hadRole <https://example.org/ospd/roles/inputField> ] ;
+            prov:hadRole <https://example.org/ospd/roles/inputField> ],
+        [ a prov:Usage ;
+            prov:entity <urn:aganitha:scheme:drought-severity-classes> ;
+            prov:hadRole <https://example.org/ospd/roles/classificationScheme> ] ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/aganitha-drought-classification> ;
     prov:used <urn:aganitha:dataset:cdsi>,
         <urn:aganitha:scheme:drought-severity-classes> .
@@ -524,11 +524,11 @@ Derivation of a standardised index from an accumulated series against a fitted r
     rdfs:label "Compute standardised precipitation index" ;
     prov:generated <urn:aganitha:dataset:spi> ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:aganitha:dataset:precipitation-reference-period> ;
-            prov:hadRole <https://example.org/ospd/roles/fittingReference> ],
-        [ a prov:Usage ;
             prov:entity <urn:aganitha:dataset:precipitation-series> ;
-            prov:hadRole <https://example.org/ospd/roles/inputSeries> ] ;
+            prov:hadRole <https://example.org/ospd/roles/inputSeries> ],
+        [ a prov:Usage ;
+            prov:entity <urn:aganitha:dataset:precipitation-reference-period> ;
+            prov:hadRole <https://example.org/ospd/roles/fittingReference> ] ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/aganitha-standardised-index> ;
     prov:used <urn:aganitha:dataset:precipitation-reference-period>,
         <urn:aganitha:dataset:precipitation-series> .
@@ -639,13 +639,13 @@ This is the case the profile is least obviously shaped for, and the reason it is
             prov:entity <urn:aganitha:dataset:drought-classes> ;
             prov:hadRole <https://example.org/ospd/roles/trainingTarget> ],
         [ a prov:Usage ;
+            prov:entity <urn:aganitha:dataset:cdsi> ;
+            prov:hadRole <https://example.org/ospd/roles/trainingFeatures> ],
+        [ a prov:Usage ;
             prov:entity <urn:aganitha:partition:district-folds> ;
             prov:hadRole <https://example.org/ospd/roles/validationPartition> ],
         [ a prov:Usage ;
             prov:entity <urn:aganitha:dataset:spi> ;
-            prov:hadRole <https://example.org/ospd/roles/trainingFeatures> ],
-        [ a prov:Usage ;
-            prov:entity <urn:aganitha:dataset:cdsi> ;
             prov:hadRole <https://example.org/ospd/roles/trainingFeatures> ] ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/model-training> ;
     prov:used <urn:aganitha:dataset:cdsi>,

@@ -903,10 +903,10 @@ ex:step2_post_sen_stac_metadata a prov:Activity ;
     dcterms:isPartOf ex:vegetation_productivity_run ;
     rdfs:comment "Creates STAC collection and items for the COGs and embeds the available provenance information: algorithm repository and version, processing backend and input parameters." ;
     prov:endedAtTime "2026-08-21T11:06:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ex:pystac ],
+    prov:qualifiedAssociation [ prov:agent ex:prefect ],
         [ prov:agent ex:postprocessing_container ;
             prov:hadPlan ex:postprocessing_code ],
-        [ prov:agent ex:prefect ] ;
+        [ prov:agent ex:pystac ] ;
     prov:startedAtTime "2026-08-21T11:02:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/catalog-export> ;
     prov:used ex:bap_process_graph,
@@ -1017,10 +1017,10 @@ ex:step1_post_a_bap_reprojection_and_cog_conversion a prov:Activity ;
     rdfs:label "Step 1 post-processing a: reproject best available pixel composites to EPSG:3857 and convert them to Cloud Optimized GeoTIFFs" ;
     dcterms:isPartOf ex:vegetation_productivity_run ;
     prov:endedAtTime "2026-08-21T10:46:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ex:gdal ],
-        [ prov:agent ex:postprocessing_container ;
+    prov:qualifiedAssociation [ prov:agent ex:postprocessing_container ;
             prov:hadPlan ex:postprocessing_code ],
-        [ prov:agent ex:prefect ] ;
+        [ prov:agent ex:prefect ],
+        [ prov:agent ex:gdal ] ;
     prov:startedAtTime "2026-08-21T10:42:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/GA018>,
         <https://w3id.org/ogc/ospd/activity-type/cog-conversion> ;
@@ -1059,9 +1059,9 @@ ex:step2_seasonal_sen_slope a prov:Activity ;
     rdfs:label "Step 2: Seasonal Sen slope trend analysis" ;
     dcterms:isPartOf ex:vegetation_productivity_run ;
     prov:endedAtTime "2026-08-21T11:02:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ex:sen_slope_container ;
-            prov:hadPlan ex:sen_slope_algorithm ],
-        [ prov:agent ex:prefect ] ;
+    prov:qualifiedAssociation [ prov:agent ex:prefect ],
+        [ prov:agent ex:sen_slope_container ;
+            prov:hadPlan ex:sen_slope_algorithm ] ;
     prov:startedAtTime "2026-08-21T10:50:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/GA017> ;
     prov:used <https://example.org/stac/collections/bap>,
@@ -1192,7 +1192,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.osc.prov-examples.52n-provenance.vegetation-productivity
   register: https://ogcincubator.github.io/bblocks-openscience/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-26'
+  dateOfLastChange: '2026-11-30'
 
 ```
 
@@ -1654,6 +1654,15 @@ Links to the schema:
       "@type": "@id"
     },
     "label": "rdfs:label",
+    "dcterms:isPartOf": {
+      "@type": "@id"
+    },
+    "p-plan:correspondsToStep": {
+      "@type": "@id"
+    },
+    "p-plan:isStepOfPlan": {
+      "@type": "@id"
+    },
     "spdx:algorithm": {
       "@type": "@id"
     },
@@ -1687,6 +1696,7 @@ Links to the schema:
     "dcterms": "http://purl.org/dc/terms/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "acttype": "https://w3id.org/ogc/rim/activity-type/",
+    "p-plan": "http://purl.org/net/p-plan#",
     "ex": "https://example.org/vegetation-productivity#",
     "openeo": "https://example.org/openeo#",
     "spdx": "http://spdx.org/rdf/terms#",

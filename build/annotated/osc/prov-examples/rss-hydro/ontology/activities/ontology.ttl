@@ -1,0 +1,88 @@
+@prefix acttype: <https://w3id.org/ogc/rim/activity-type/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mom: <https://rss-hydro.lu/ns/mom/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mom: a owl:Ontology ;
+    rdfs:label "Model of Models flood workflow activities" ;
+    owl:versionInfo "0.1" .
+
+mom:Advisory a skos:Concept ;
+    skos:inScheme mom:AlertLevels ;
+    skos:prefLabel "Advisory" ;
+    mom:minHazardScore 35 .
+
+mom:HazardScore a owl:Class ;
+    rdfs:label "Hazard score" ;
+    rdfs:comment "Per-watershed hazard scores of one or more models for one cycle." ;
+    rdfs:subClassOf prov:Entity .
+
+mom:Information a skos:Concept ;
+    skos:inScheme mom:AlertLevels ;
+    skos:prefLabel "Information" ;
+    mom:minHazardScore 0 .
+
+mom:Warning a skos:Concept ;
+    skos:inScheme mom:AlertLevels ;
+    skos:prefLabel "Warning" ;
+    mom:minHazardScore 80 .
+
+mom:Watch a skos:Concept ;
+    skos:inScheme mom:AlertLevels ;
+    skos:prefLabel "Watch" ;
+    mom:minHazardScore 60 .
+
+mom:dataTime a owl:DatatypeProperty ;
+    rdfs:label "data time" ;
+    rdfs:comment "Time the data values refer to." ;
+    rdfs:range xsd:dateTime .
+
+mom:dataType a owl:DatatypeProperty ;
+    rdfs:label "data type" ;
+    rdfs:comment "Source data type, e.g. GFMS, GloFAS." ;
+    rdfs:range xsd:string .
+
+mom:minHazardScore a owl:DatatypeProperty ;
+    rdfs:label "minimum hazard score" ;
+    rdfs:range xsd:decimal .
+
+mom:watershedFingerprint a owl:DatatypeProperty ;
+    rdfs:label "watershed fingerprint" ;
+    rdfs:comment "sha256 of the watershed shapefile (.shp, .dbf)." ;
+    rdfs:range xsd:string .
+
+mom:workflow-final-alert a p-plan:Step ;
+    rdfs:label "Final alert" ;
+    dcterms:type <https://w3id.org/ogc/ospd/activity-type/ScoringAndProgressTracking> ;
+    p-plan:isPrecededBy mom:workflow-hazard-accumulation ;
+    p-plan:isStepOfPlan mom:workflow .
+
+mom:workflow-aggregation a p-plan:Step ;
+    rdfs:label "Per-watershed aggregation" ;
+    dcterms:type <https://w3id.org/ogc/ospd/activity-type/ZonalStatistics> ;
+    p-plan:isStepOfPlan mom:workflow .
+
+mom:workflow-hazard-accumulation a p-plan:Step ;
+    rdfs:label "Hazard score accumulation" ;
+    dcterms:type <https://w3id.org/ogc/ospd/activity-type/WeightedScoringAndClassification> ;
+    p-plan:isPrecededBy mom:workflow-aggregation ;
+    p-plan:isStepOfPlan mom:workflow .
+
+mom:workflow a p-plan:Plan,
+        prov:Entity,
+        prov:Plan,
+        acttype:WorkflowPlan ;
+    rdfs:label "Model of Models flood workflow" ;
+    dcterms:hasVersion "0.0.1-alpha" ;
+    rdfs:comment "The steps of one MoM cycle: per-watershed aggregation of each gridded source, hazard score accumulation with extra model inputs, and the final alert from the hazard scores of all sources." .
+
+mom:AlertLevels a skos:ConceptScheme ;
+    rdfs:label "MoM alert levels" ;
+    dcterms:hasVersion "0.0.1-alpha" ;
+    rdfs:comment "Alert levels of weighted scoring and classification in MoM." .
+

@@ -1,0 +1,18 @@
+@prefix acttype: <https://w3id.org/ogc/rim/activity-type/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:example:step:reproject> a prov:Activity ;
+    prov:generated <urn:example:dataset:areas-utm32n> ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/GA018> ;
+    prov:used <urn:example:dataset:areas-wgs84> ;
+    prov:wasAssociatedWith <urn:example:workflow:cool-spots> .
+
+<urn:example:dataset:areas-wgs84> a prov:Entity ;
+    rdfs:label "Green areas (WGS 84)" .
+
+<urn:example:workflow:cool-spots> a prov:Agent,
+        acttype:WorkflowPlan ;
+    rdfs:label "Cool spots workflow, wrongly recorded as the agent that ran the step" ;
+    prov:type acttype:WorkflowPlan .
+

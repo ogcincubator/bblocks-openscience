@@ -447,6 +447,15 @@
       "@type": "@id"
     },
     "label": "rdfs:label",
+    "dcterms:isPartOf": {
+      "@type": "@id"
+    },
+    "p-plan:correspondsToStep": {
+      "@type": "@id"
+    },
+    "p-plan:isStepOfPlan": {
+      "@type": "@id"
+    },
     "workflowDefinition": {
       "@id": "hartis:workflowDefinition",
       "@type": "@id"
@@ -465,15 +474,15 @@
         "activities": {
           "@context": {
             "plan": {
-              "@id": "hartis:plan",
+              "@id": "p-plan:correspondsToStep",
               "@type": "@id"
             }
           },
-          "@id": "dct:hasPart",
-          "@type": "@id"
+          "@reverse": "dcterms:isPartOf"
         }
       },
-      "@id": "@included"
+      "@id": "dcterms:hasPart",
+      "@type": "@id"
     },
     "entities": "@included",
     "prov": "http://www.w3.org/ns/prov#",
@@ -490,6 +499,7 @@
     "dcterms": "http://purl.org/dc/terms/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "acttype": "https://w3id.org/ogc/rim/activity-type/",
+    "p-plan": "http://purl.org/net/p-plan#",
     "hartis": "https://hartis.org/ospd2026/",
     "ospd": "https://www.opengis.net/def/ospd/2026/",
     "@version": 1.1

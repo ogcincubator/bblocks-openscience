@@ -47,6 +47,21 @@ specific types, as IRIs or CURIEs.
 Outputs are commonly stated from the entity side (`wasGeneratedBy`); the
 processing-step SHACL shapes accept either direction.
 
+### Workflow roles
+
+A run, the workflow it executes and what executes it are kept apart with the generic workflow
+classes of the [activity type register profile](https://w3id.org/ogc/rim/activity-type/):
+
+| Role | Type | Linked by |
+|---|---|---|
+| Workflow (what can be run) | `acttype:WorkflowPlan`, a `prov:Plan` and so an entity | the run's `prov:qualifiedAssociation` / `prov:hadPlan` |
+| Execution | `acttype:WorkflowRun`, a `prov:Activity` | |
+| Executor | `acttype:WorkflowRunner`, a `prov:Agent` (usually also `prov:SoftwareAgent`) | the run's `prov:wasAssociatedWith` or `prov:qualifiedAssociation` / `prov:agent` |
+| Each step of the run | its process type | `dcterms:isPartOf` the run; with P-Plan, `p-plan:correspondsToStep` its step of the plan |
+
+SHACL checks that a workflow plan is an entity and a workflow runner an agent (violations), and
+reports a run that names no plan or no runner (warnings).
+
 ### Type uplift
 
 The PROV building blocks map `entityType`, `activityType` and `agentType` to `prov:type`; only
@@ -324,15 +339,23 @@ $defs:
       $ref: '#/$defs/node'
     items:
       $ref: '#/$defs/node'
+x-jsonld-extra-terms:
+  dcterms:isPartOf:
+    x-jsonld-type: '@id'
+  p-plan:correspondsToStep:
+    x-jsonld-type: '@id'
+  p-plan:isStepOfPlan:
+    x-jsonld-type: '@id'
 x-jsonld-prefixes:
   dcterms: http://purl.org/dc/terms/
   skos: http://www.w3.org/2004/02/skos/core#
   acttype: https://w3id.org/ogc/rim/activity-type/
+  p-plan: http://purl.org/net/p-plan#
 x-bblocks-metadata:
   itemIdentifier: ogc.osc.prov-profiles.workflow-graph
   register: https://ogcincubator.github.io/bblocks-openscience/build/register.json
   version: 0.1.0
-  dateOfLastChange: '2026-11-26'
+  dateOfLastChange: '2026-11-30'
 
 ```
 
@@ -794,6 +817,15 @@ Links to the schema:
       "@type": "@id"
     },
     "label": "rdfs:label",
+    "dcterms:isPartOf": {
+      "@type": "@id"
+    },
+    "p-plan:correspondsToStep": {
+      "@type": "@id"
+    },
+    "p-plan:isStepOfPlan": {
+      "@type": "@id"
+    },
     "prov": "http://www.w3.org/ns/prov#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -808,6 +840,7 @@ Links to the schema:
     "dcterms": "http://purl.org/dc/terms/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "acttype": "https://w3id.org/ogc/rim/activity-type/",
+    "p-plan": "http://purl.org/net/p-plan#",
     "@version": 1.1
   }
 }

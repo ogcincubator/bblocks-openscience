@@ -2,7 +2,7 @@
   "title": "Validation report for ogc.osc.prov-examples.52n-provenance.cool-spots - Cool Spot Workflow Provenance Profile",
   "bblockName": "Cool Spot Workflow Provenance Profile",
   "bblockId": "ogc.osc.prov-examples.52n-provenance.cool-spots",
-  "generated": "2026-11-26T12:45:18.694692+00:00",
+  "generated": "2026-11-30T08:06:31.573046+00:00",
   "result": true,
   "items": [
     {
@@ -77,20 +77,38 @@
             {
               "shaclFile": "_sources/prov-profiles/workflow-graph/shapes.shacl",
               "focusNodes": {
-                "wg:PlanHasLabel": {
+                "wg:WorkflowRunFollowsPlan/sh:property/sh:qualifiedValueShape": {
+                  "nodes": []
+                },
+                "wg:AgentHasLabel": {
+                  "nodes": [
+                    "<https://orcid.org/0000-0003-4718-2959>",
+                    "ex:gisPipelineEngine"
+                  ]
+                },
+                "wg:WorkflowRunnerIsAgent": {
+                  "nodes": [
+                    "ex:gisPipelineEngine"
+                  ]
+                },
+                "wg:WorkflowRunFollowsPlan": {
+                  "nodes": [
+                    "ex:workflowRun"
+                  ]
+                },
+                "wg:WorkflowPlanIsEntity": {
                   "nodes": [
                     "ex:coolSpotsScript"
                   ]
                 },
-                "wg:AgentHasLabel": {
+                "wg:PlanHasLabel": {
                   "nodes": [
-                    "ex:gisPipelineEngine",
-                    "<https://orcid.org/0000-0003-4718-2959>"
+                    "ex:coolSpotsScript"
                   ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/prov-profiles/workflow-graph/shapes.shacl:\n - Shape wg:PlanHasLabel: ex:coolSpotsScript\n - Shape wg:AgentHasLabel: ex:gisPipelineEngine,<https://orcid.org/0000-0003-4718-2959>\n"
+              "message": "Focus nodes for _sources/prov-profiles/workflow-graph/shapes.shacl:\n - Shape wg:WorkflowRunFollowsPlan/sh:property/sh:qualifiedValueShape: *none*\n - Shape wg:AgentHasLabel: <https://orcid.org/0000-0003-4718-2959>,ex:gisPipelineEngine\n - Shape wg:WorkflowRunnerIsAgent: ex:gisPipelineEngine\n - Shape wg:WorkflowRunFollowsPlan: ex:workflowRun\n - Shape wg:WorkflowRunFollowsPlan/sh:property/sh:qualifiedValueShape: *none*\n - Shape wg:WorkflowPlanIsEntity: ex:coolSpotsScript\n - Shape wg:PlanHasLabel: ex:coolSpotsScript\n"
             },
             {
               "op": "shacl-report",
@@ -102,19 +120,72 @@
             {
               "shaclFile": "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl",
               "focusNodes": {
-                "<https://www.ogc.org/rules/prov/#prop-hadRole>": {
+                "<https://www.ogc.org/rules/prov/#prop-wasStartedBy>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#Start-shape>": {
+                "<https://www.ogc.org/rules/prov/#prop-hadPrimarySource>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-activity>": {
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-atLocation>": {
+                "<https://www.ogc.org/rules/prov/#prop-alternateOf>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-used>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-invalidated>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#Entity-shape>": {
+                  "nodes": [
+                    "ex:file_coolSpots",
+                    "ex:unservedAreas",
+                    "ex:cityBoundary",
+                    "ex:file_coolSpotsFiltered",
+                    "ex:file_ring0_75",
+                    "ex:file_ring75_150",
+                    "ex:overpassApi",
+                    "ex:file_city",
+                    "ex:openStreetMap",
+                    "ex:processInputs",
+                    "ex:rawOsmData",
+                    "ex:file_ring150_225",
+                    "ex:file_buffer",
+                    "ex:coolSpotsScript",
+                    "ex:finalOutputPackage",
+                    "ex:primaryBuffers",
+                    "ex:file_diff",
+                    "ex:nominatimApi",
+                    "ex:reprojectedData",
+                    "ex:multiLevelBuffers",
+                    "ex:file_ring225_300",
+                    "ex:filteredCoolSpots"
+                  ]
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasAttributedTo>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-hadPlan>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-hadUsage>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasEndedBy>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedStart>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#Plan-shape>": {
@@ -122,13 +193,55 @@
                     "ex:coolSpotsScript"
                   ]
                 },
-                "<https://www.ogc.org/rules/prov/#prop-alternateOf>": {
+                "<https://www.ogc.org/rules/prov/#Bundle-shape>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>": {
+                "<https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#Usage-shape>": {
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedRevision>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-atLocation>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#End-shape>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-agent>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-hadMember>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasInformedBy>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-generated>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-hadGeneration>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#Collection-shape>": {
@@ -136,87 +249,59 @@
                     "ex:finalOutputPackage"
                   ]
                 },
+                "<https://www.ogc.org/rules/prov/#prop-influencer>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#Usage-shape>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#Invalidation-shape>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-hadActivity>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#Activity-shape>": {
+                  "nodes": [
+                    "ex:act2_acquireData",
+                    "ex:act3_reproject",
+                    "ex:act1_geocodeCity",
+                    "ex:act7_calcDifferences",
+                    "ex:act5_buffer300m",
+                    "ex:workflowRun",
+                    "ex:act8_exportOutputs",
+                    "ex:act6_bufferMultiLevel",
+                    "ex:act4_filterAreas"
+                  ]
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedUsage>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-activity>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#EmptyCollection-shape>": {
+                  "nodes": []
+                },
                 "<https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-specializationOf>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-agent>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadPlan>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasEndedBy>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>": {
+                "<https://www.ogc.org/rules/prov/#Start-shape>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadMember>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadUsage>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#Entity-shape>": {
-                  "nodes": [
-                    "ex:reprojectedData",
-                    "ex:file_city",
-                    "ex:file_coolSpots",
-                    "ex:finalOutputPackage",
-                    "ex:overpassApi",
-                    "ex:primaryBuffers",
-                    "ex:file_ring0_75",
-                    "ex:file_ring75_150",
-                    "ex:rawOsmData",
-                    "ex:openStreetMap",
-                    "ex:unservedAreas",
-                    "ex:processInputs",
-                    "ex:cityBoundary",
-                    "ex:filteredCoolSpots",
-                    "ex:file_ring225_300",
-                    "ex:multiLevelBuffers",
-                    "ex:file_buffer",
-                    "ex:file_coolSpotsFiltered",
-                    "ex:nominatimApi",
-                    "ex:file_ring150_225",
-                    "ex:file_diff",
-                    "ex:coolSpotsScript"
-                  ]
-                },
-                "<https://www.ogc.org/rules/prov/#Bundle-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-entity>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-used>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasInformedBy>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#End-shape>": {
+                "<https://www.ogc.org/rules/prov/#prop-specializationOf>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#prop-qualifiedEnd>": {
@@ -225,88 +310,21 @@
                 "<https://www.ogc.org/rules/prov/#Generation-shape>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>": {
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-generated>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-influencer>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadActivity>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#Activity-shape>": {
-                  "nodes": [
-                    "ex:act1_geocodeCity",
-                    "ex:act4_filterAreas",
-                    "ex:act8_exportOutputs",
-                    "ex:act2_acquireData",
-                    "ex:act6_bufferMultiLevel",
-                    "ex:act3_reproject",
-                    "ex:act7_calcDifferences",
-                    "ex:act5_buffer300m",
-                    "ex:workflowRun"
-                  ]
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadPrimarySource>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#EmptyCollection-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasStartedBy>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadGeneration>": {
+                "<https://www.ogc.org/rules/prov/#prop-hadRole>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#prop-wasRevisionOf>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-invalidated>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedUsage>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasAttributedTo>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#Invalidation-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedRevision>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedStart>": {
+                "<https://www.ogc.org/rules/prov/#prop-entity>": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:\n - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: ex:coolSpotsScript\n - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: ex:finalOutputPackage\n - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: ex:reprojectedData,ex:file_city,ex:file_coolSpots,ex:finalOutputPackage,ex:overpassApi,ex:primaryBuffers,ex:file_ring0_75,ex:file_ring75_150,ex:rawOsmData,ex:openStreetMap,ex:unservedAreas,ex:processInputs,ex:cityBoundary,ex:filteredCoolSpots,ex:file_ring225_300,ex:multiLevelBuffers,ex:file_buffer,ex:file_coolSpotsFiltered,ex:nominatimApi,ex:file_ring150_225,ex:file_diff,ex:coolSpotsScript\n - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: ex:act1_geocodeCity,ex:act4_filterAreas,ex:act8_exportOutputs,ex:act2_acquireData,ex:act6_bufferMultiLevel,ex:act3_reproject,ex:act7_calcDifferences,ex:act5_buffer300m,ex:workflowRun\n - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*\n - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*\n"
+              "message": "Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:\n - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: ex:file_coolSpots,ex:unservedAreas,ex:cityBoundary,ex:file_coolSpotsFiltered,ex:file_ring0_75,ex:file_ring75_150,ex:overpassApi,ex:file_city,ex:openStreetMap,ex:processInputs,ex:rawOsmData,ex:file_ring150_225,ex:file_buffer,ex:coolSpotsScript,ex:finalOutputPackage,ex:primaryBuffers,ex:file_diff,ex:nominatimApi,ex:reprojectedData,ex:multiLevelBuffers,ex:file_ring225_300,ex:filteredCoolSpots\n - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: ex:coolSpotsScript\n - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: ex:finalOutputPackage\n - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: ex:act2_acquireData,ex:act3_reproject,ex:act1_geocodeCity,ex:act7_calcDifferences,ex:act5_buffer300m,ex:workflowRun,ex:act8_exportOutputs,ex:act6_bufferMultiLevel,ex:act4_filterAreas\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -320,33 +338,33 @@
               "focusNodes": {
                 "ps:StepHasOutput": {
                   "nodes": [
-                    "ex:act1_geocodeCity",
-                    "ex:act4_filterAreas",
-                    "ex:act8_exportOutputs",
                     "ex:act2_acquireData",
-                    "ex:act6_bufferMultiLevel",
                     "ex:act3_reproject",
+                    "ex:act1_geocodeCity",
                     "ex:act7_calcDifferences",
                     "ex:act5_buffer300m",
-                    "ex:workflowRun"
+                    "ex:workflowRun",
+                    "ex:act8_exportOutputs",
+                    "ex:act6_bufferMultiLevel",
+                    "ex:act4_filterAreas"
                   ]
                 },
                 "ps:StepHasInput": {
                   "nodes": [
-                    "ex:act1_geocodeCity",
-                    "ex:act4_filterAreas",
-                    "ex:act8_exportOutputs",
                     "ex:act2_acquireData",
-                    "ex:act6_bufferMultiLevel",
                     "ex:act3_reproject",
+                    "ex:act1_geocodeCity",
                     "ex:act7_calcDifferences",
                     "ex:act5_buffer300m",
-                    "ex:workflowRun"
+                    "ex:workflowRun",
+                    "ex:act8_exportOutputs",
+                    "ex:act6_bufferMultiLevel",
+                    "ex:act4_filterAreas"
                   ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/prov-profiles/processing-step/shapes.shacl:\n - Shape ps:StepHasOutput: ex:act1_geocodeCity,ex:act4_filterAreas,ex:act8_exportOutputs,ex:act2_acquireData,ex:act6_bufferMultiLevel,ex:act3_reproject,ex:act7_calcDifferences,ex:act5_buffer300m,ex:workflowRun\n - Shape ps:StepHasInput: ex:act1_geocodeCity,ex:act4_filterAreas,ex:act8_exportOutputs,ex:act2_acquireData,ex:act6_bufferMultiLevel,ex:act3_reproject,ex:act7_calcDifferences,ex:act5_buffer300m,ex:workflowRun\n"
+              "message": "Focus nodes for _sources/prov-profiles/processing-step/shapes.shacl:\n - Shape ps:StepHasOutput: ex:act2_acquireData,ex:act3_reproject,ex:act1_geocodeCity,ex:act7_calcDifferences,ex:act5_buffer300m,ex:workflowRun,ex:act8_exportOutputs,ex:act6_bufferMultiLevel,ex:act4_filterAreas\n - Shape ps:StepHasInput: ex:act2_acquireData,ex:act3_reproject,ex:act1_geocodeCity,ex:act7_calcDifferences,ex:act5_buffer300m,ex:workflowRun,ex:act8_exportOutputs,ex:act6_bufferMultiLevel,ex:act4_filterAreas\n"
             }
           ]
         },

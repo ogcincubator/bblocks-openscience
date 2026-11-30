@@ -51,15 +51,23 @@ Step), so identifiers, `provType`, `entityType`/`activityType` and all PROV rela
 with their JSON-LD mappings, are inherited. This block's schema and `context.jsonld` hold only
 what HARTIS adds:
 
-- the `ospd` and `hartis` prefixes;
+- the `ospd`, `hartis` and `p-plan` prefixes;
 - `processType` (`dct:type`) on plans;
-- `workflowDefinition` and `plan` (`hartis:workflowDefinition`, `hartis:plan`), linking the
-  bundle and run to the workflow plan, and each step to its design-time plan;
-- `activities` (`dct:hasPart`), the steps of the run;
-- `plans`, `runtime` and `entities` as `@included`, so the nested nodes are part of the graph.
+- `workflowDefinition` (`hartis:workflowDefinition`), linking the bundle to the workflow plan;
+- `plan` (`p-plan:correspondsToStep`), linking each step activity to its step of the plan;
+- `activities`, the steps of the run, each `dcterms:isPartOf` the run (a reverse property);
+- `runtime` (`dcterms:hasPart`), the run contained in the bundle;
+- `plans` and `entities` as `@included`, so the nested nodes are part of the graph.
 
-The workflow definition is typed `acttype:WorkflowPlan` and `runtime` is typed `acttype:WorkflowRun`,
-from the [activity type register profile](https://w3id.org/ogc/rim/activity-type/).
+The workflow, its execution and the executor are kept apart with the generic workflow classes of
+the [activity type register profile](https://w3id.org/ogc/rim/activity-type/):
+
+- the workflow definition is the `acttype:WorkflowPlan` (a `prov:Plan` and `p-plan:Plan`); each
+  design-time plan is a `p-plan:Step` of it (`p-plan:isStepOfPlan`);
+- `runtime` is the `acttype:WorkflowRun` (a `prov:Activity`); its `qualifiedAssociation` names the
+  plan it follows (`hadPlan`) and the agent that executed it;
+- that agent, the CVI workflow container, is an `acttype:WorkflowRunner` and `prov:SoftwareAgent`.
+
 The workflow run reports its own inputs and output by reference only: it uses the inputs of
 each step that no other step generated, and generates the output of the last step.
 The example conforms to the JSON schema and the SHACL shapes.
@@ -81,7 +89,7 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     "provType": "Entity",
     "entityType": [
       "prov:Plan",
-      "ospd:WorkflowDefinition",
+      "p-plan:Plan",
       "acttype:WorkflowPlan"
     ],
     "label": "HARTIS Coastal Vulnerability Index workflow",
@@ -92,7 +100,8 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     {
       "id": "hartis:cvi-workflow/step/setup-env",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Validate CVI configuration and initialize output workspace",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-configuration-validation",
       "sourceCode": "steps/setup_env.py"
@@ -100,7 +109,8 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     {
       "id": "hartis:cvi-workflow/step/extract-coastline",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Extract coastline geometry for selected AOI",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-coastline-extraction",
       "sourceCode": "steps/extract_coastline.py"
@@ -108,7 +118,8 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     {
       "id": "hartis:cvi-workflow/step/generate-transects",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Generate cross-shore transects from coastline",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-transect-generation",
       "sourceCode": "steps/generate_transects.py"
@@ -116,7 +127,8 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     {
       "id": "hartis:cvi-workflow/step/compute-landcover",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute land-cover vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-land-cover-analysis",
       "sourceCode": "steps/compute_landcover.py"
@@ -124,7 +136,8 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     {
       "id": "hartis:cvi-workflow/step/compute-slope",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute slope vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/GA021",
       "sourceCode": "steps/compute_slope.py"
@@ -132,7 +145,8 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     {
       "id": "hartis:cvi-workflow/step/compute-erosion",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute erosion vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-erosion-data-integration",
       "sourceCode": "steps/compute_erosion.py"
@@ -140,7 +154,8 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     {
       "id": "hartis:cvi-workflow/step/compute-elevation",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute coastal elevation vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-elevation-analysis",
       "sourceCode": "steps/compute_elevation.py"
@@ -148,7 +163,8 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     {
       "id": "hartis:cvi-workflow/step/compute-cvi",
       "provType": "Entity",
-      "entityType": ["prov:Plan", "ospd:ProcessingStep"],
+      "entityType": ["prov:Plan", "p-plan:Step"],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute final Coastal Vulnerability Index classification",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-vulnerability-index-scoring",
       "sourceCode": "steps/compute_cvi.py"
@@ -159,7 +175,11 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     "provType": "Activity",
     "activityType": "acttype:WorkflowRun",
     "label": "Illustrative CVI workflow execution",
-    "workflowDefinition": "hartis:cvi-workflow",
+    "qualifiedAssociation": {
+      "provType": "Association",
+      "agent": "hartis:cvi-workflow/container/cvi-workflow-latest",
+      "hadPlan": "hartis:cvi-workflow"
+    },
     "used": [
       "hartis:cvi-run-example-001/entity/cvi-scoring-config",
       "hartis:cvi-run-example-001/entity/med-coastal-aois",
@@ -171,7 +191,12 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     ],
     "generated": "hartis:cvi-run-example-001/entity/transects-with-cvi-equal",
     "wasAssociatedWith": [
-      "hartis:cvi-workflow/container/cvi-workflow-latest"
+      {
+        "id": "hartis:cvi-workflow/container/cvi-workflow-latest",
+        "provType": "Agent",
+        "agentType": ["prov:SoftwareAgent", "acttype:WorkflowRunner"],
+        "label": "CVI workflow container (ghcr.io/hartis-org/cvi-workflow:latest)"
+      }
     ],
     "activities": [
       {
@@ -390,7 +415,7 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
   ],
   "notes": [
     "This is a normalized HARTIS workflow skeleton, not a final OSPD serialization.",
-    "The runtime activities are linked to design-time plans through plan identifiers.",
+    "The runtime activities are part of the run (dcterms:isPartOf) and correspond to the steps of the workflow plan (p-plan:correspondsToStep).",
     "External data sources are represented as entities; the exact representation of service calls remains open.",
     "All processType URIs are provisional and are not official Register identifiers.",
     "Credentials are intentionally not represented as values."
@@ -413,7 +438,7 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     "provType": "Entity",
     "entityType": [
       "prov:Plan",
-      "ospd:WorkflowDefinition",
+      "p-plan:Plan",
       "acttype:WorkflowPlan"
     ],
     "label": "HARTIS Coastal Vulnerability Index workflow",
@@ -426,8 +451,9 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
       "provType": "Entity",
       "entityType": [
         "prov:Plan",
-        "ospd:ProcessingStep"
+        "p-plan:Step"
       ],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Validate CVI configuration and initialize output workspace",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-configuration-validation",
       "sourceCode": "steps/setup_env.py"
@@ -437,8 +463,9 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
       "provType": "Entity",
       "entityType": [
         "prov:Plan",
-        "ospd:ProcessingStep"
+        "p-plan:Step"
       ],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Extract coastline geometry for selected AOI",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-coastline-extraction",
       "sourceCode": "steps/extract_coastline.py"
@@ -448,8 +475,9 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
       "provType": "Entity",
       "entityType": [
         "prov:Plan",
-        "ospd:ProcessingStep"
+        "p-plan:Step"
       ],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Generate cross-shore transects from coastline",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-transect-generation",
       "sourceCode": "steps/generate_transects.py"
@@ -459,8 +487,9 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
       "provType": "Entity",
       "entityType": [
         "prov:Plan",
-        "ospd:ProcessingStep"
+        "p-plan:Step"
       ],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute land-cover vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-land-cover-analysis",
       "sourceCode": "steps/compute_landcover.py"
@@ -470,8 +499,9 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
       "provType": "Entity",
       "entityType": [
         "prov:Plan",
-        "ospd:ProcessingStep"
+        "p-plan:Step"
       ],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute slope vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/GA021",
       "sourceCode": "steps/compute_slope.py"
@@ -481,8 +511,9 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
       "provType": "Entity",
       "entityType": [
         "prov:Plan",
-        "ospd:ProcessingStep"
+        "p-plan:Step"
       ],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute erosion vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-erosion-data-integration",
       "sourceCode": "steps/compute_erosion.py"
@@ -492,8 +523,9 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
       "provType": "Entity",
       "entityType": [
         "prov:Plan",
-        "ospd:ProcessingStep"
+        "p-plan:Step"
       ],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute coastal elevation vulnerability score per transect",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-elevation-analysis",
       "sourceCode": "steps/compute_elevation.py"
@@ -503,8 +535,9 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
       "provType": "Entity",
       "entityType": [
         "prov:Plan",
-        "ospd:ProcessingStep"
+        "p-plan:Step"
       ],
+      "p-plan:isStepOfPlan": "hartis:cvi-workflow",
       "label": "Compute final Coastal Vulnerability Index classification",
       "processType": "https://w3id.org/ogc/ospd/activity-type/cvi-vulnerability-index-scoring",
       "sourceCode": "steps/compute_cvi.py"
@@ -515,7 +548,11 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     "provType": "Activity",
     "activityType": "acttype:WorkflowRun",
     "label": "Illustrative CVI workflow execution",
-    "workflowDefinition": "hartis:cvi-workflow",
+    "qualifiedAssociation": {
+      "provType": "Association",
+      "agent": "hartis:cvi-workflow/container/cvi-workflow-latest",
+      "hadPlan": "hartis:cvi-workflow"
+    },
     "used": [
       "hartis:cvi-run-example-001/entity/cvi-scoring-config",
       "hartis:cvi-run-example-001/entity/med-coastal-aois",
@@ -527,7 +564,15 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
     ],
     "generated": "hartis:cvi-run-example-001/entity/transects-with-cvi-equal",
     "wasAssociatedWith": [
-      "hartis:cvi-workflow/container/cvi-workflow-latest"
+      {
+        "id": "hartis:cvi-workflow/container/cvi-workflow-latest",
+        "provType": "Agent",
+        "agentType": [
+          "prov:SoftwareAgent",
+          "acttype:WorkflowRunner"
+        ],
+        "label": "CVI workflow container (ghcr.io/hartis-org/cvi-workflow:latest)"
+      }
     ],
     "activities": [
       {
@@ -954,7 +999,7 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
   ],
   "notes": [
     "This is a normalized HARTIS workflow skeleton, not a final OSPD serialization.",
-    "The runtime activities are linked to design-time plans through plan identifiers.",
+    "The runtime activities are part of the run (dcterms:isPartOf) and correspond to the steps of the workflow plan (p-plan:correspondsToStep).",
     "External data sources are represented as entities; the exact representation of service calls remains open.",
     "All processType URIs are provisional and are not official Register identifiers.",
     "Credentials are intentionally not represented as values."
@@ -965,26 +1010,231 @@ A complete design-time and runtime provenance representation for the HARTIS CVI 
 #### ttl
 ```ttl
 @prefix acttype: <https://w3id.org/ogc/rim/activity-type/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix hartis: <https://hartis.org/ospd2026/> .
 @prefix ospd: <https://www.opengis.net/def/ospd/2026/> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 hartis:cvi-run-example-001 a prov:Bundle,
         prov:Entity ;
     rdfs:label "HARTIS CVI workflow design-time and runtime provenance skeleton" ;
+    dcterms:hasPart <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
     prov:type prov:Bundle ;
     hartis:workflowDefinition hartis:cvi-workflow .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-cvi> a prov:Activity ;
+    dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
+    p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/compute-cvi> ;
+    prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-cvi-equal> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-erosion> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/erosionScore> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-land-cover> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/landCoverScore> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-elevation> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/elevationScore> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-slope> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/slopeScore> ] ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-vulnerability-index-scoring> ;
+    prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-elevation>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-erosion>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-land-cover>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-slope>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest>,
+        <https://hartis.org/ospd2026/cvi-workflow/software/compute-cvi-py> ;
+    prov:wasInformedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-elevation>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-erosion>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-landcover>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-slope> .
+
+<https://hartis.org/ospd2026/cvi-workflow/step/compute-cvi> a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Compute final Coastal Vulnerability Index classification" ;
+    p-plan:isStepOfPlan hartis:cvi-workflow ;
+    prov:type p-plan:Step,
+        prov:Plan .
+
+<https://hartis.org/ospd2026/cvi-workflow/step/compute-elevation> a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Compute coastal elevation vulnerability score per transect" ;
+    p-plan:isStepOfPlan hartis:cvi-workflow ;
+    prov:type p-plan:Step,
+        prov:Plan .
+
+<https://hartis.org/ospd2026/cvi-workflow/step/compute-erosion> a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Compute erosion vulnerability score per transect" ;
+    p-plan:isStepOfPlan hartis:cvi-workflow ;
+    prov:type p-plan:Step,
+        prov:Plan .
+
+<https://hartis.org/ospd2026/cvi-workflow/step/compute-landcover> a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Compute land-cover vulnerability score per transect" ;
+    p-plan:isStepOfPlan hartis:cvi-workflow ;
+    prov:type p-plan:Step,
+        prov:Plan .
+
+<https://hartis.org/ospd2026/cvi-workflow/step/compute-slope> a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Compute slope vulnerability score per transect" ;
+    p-plan:isStepOfPlan hartis:cvi-workflow ;
+    prov:type p-plan:Step,
+        prov:Plan .
+
+<https://hartis.org/ospd2026/cvi-workflow/step/extract-coastline> a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Extract coastline geometry for selected AOI" ;
+    p-plan:isStepOfPlan hartis:cvi-workflow ;
+    prov:type p-plan:Step,
+        prov:Plan .
+
+<https://hartis.org/ospd2026/cvi-workflow/step/generate-transects> a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Generate cross-shore transects from coastline" ;
+    p-plan:isStepOfPlan hartis:cvi-workflow ;
+    prov:type p-plan:Step,
+        prov:Plan .
+
+<https://hartis.org/ospd2026/cvi-workflow/step/setup-env> a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Validate CVI configuration and initialize output workspace" ;
+    p-plan:isStepOfPlan hartis:cvi-workflow ;
+    prov:type p-plan:Step,
+        prov:Plan .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-elevation> a prov:Activity ;
+    dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
+    p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/compute-elevation> ;
+    prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-elevation> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/sourceElevationRaster> ] ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-elevation-analysis> ;
+    prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest>,
+        <https://hartis.org/ospd2026/cvi-workflow/software/compute-elevation-py> ;
+    prov:wasInformedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/generate-transects> .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-erosion> a prov:Activity ;
+    dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
+    p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/compute-erosion> ;
+    prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-erosion> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/deltares-chw-erosion-wfs> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/sourceErosionClasses> ] ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-erosion-data-integration> ;
+    prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/deltares-chw-erosion-wfs>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest>,
+        <https://hartis.org/ospd2026/cvi-workflow/software/compute-erosion-py> ;
+    prov:wasInformedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/generate-transects> .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-landcover> a prov:Activity ;
+    dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
+    p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/compute-landcover> ;
+    prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-land-cover> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/esa-worldcover-2021> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/sourceLandCoverRaster> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ] ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-land-cover-analysis> ;
+    prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/esa-worldcover-2021>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest>,
+        <https://hartis.org/ospd2026/cvi-workflow/software/compute-landcover-py> ;
+    prov:wasInformedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/generate-transects> .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-slope> a prov:Activity ;
+    dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
+    p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/compute-slope> ;
+    prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-slope> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/classificationConfiguration> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/sourceElevationRaster> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/analysisUnits> ] ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/GA021> ;
+    prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest>,
+        <https://hartis.org/ospd2026/cvi-workflow/software/compute-slope-py> ;
+    prov:wasInformedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/generate-transects> .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/activity/extract-coastline> a prov:Activity ;
+    dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
+    p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/extract-coastline> ;
+    prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/coastline-gpkg> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/nominatim-response> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/aoiGeocodingResponse> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/med-coastal-aois> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/aoiCandidateSource> ],
+        [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/overpass-coastline-response> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/sourceCoastlineFeatures> ] ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-coastline-extraction> ;
+    prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/med-coastal-aois>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/nominatim-response>,
+        <https://hartis.org/ospd2026/cvi-run-example-001/entity/overpass-coastline-response> ;
+    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest>,
+        <https://hartis.org/ospd2026/cvi-workflow/software/extract-coastline-py> ;
+    prov:wasInformedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/setup-env> .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/activity/setup-env> a prov:Activity ;
+    dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
+    p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/setup-env> ;
+    prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/cvi-scoring-config> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/workflowConfiguration> ] ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-configuration-validation> ;
+    prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/cvi-scoring-config> ;
+    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest>,
+        <https://hartis.org/ospd2026/cvi-workflow/software/setup-env-py> .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-cvi-equal> a prov:Entity ;
+    rdfs:label "Final CVI classification" ;
+    prov:type ospd:VectorDataset ;
+    prov:wasGeneratedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-cvi> .
 
 <https://hartis.org/ospd2026/cvi-run-example-001/entity/coastline-gpkg> a prov:Entity ;
     rdfs:label "Extracted coastline geometry" ;
     prov:type ospd:VectorDataset ;
     prov:wasGeneratedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/extract-coastline> .
 
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> a prov:Entity ;
-    rdfs:label "Generated CVI transects" ;
-    prov:type ospd:VectorDataset ;
-    prov:wasGeneratedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/generate-transects> .
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/cvi-scoring-config> a prov:Entity ;
+    rdfs:label "CVI scoring configuration" .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/deltares-chw-erosion-wfs> a prov:Entity ;
+    rdfs:label "Deltares Coastal Hazard Wheel erosion response" .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/esa-worldcover-2021> a prov:Entity ;
+    rdfs:label "ESA WorldCover 2021 source" .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/med-coastal-aois> a prov:Entity ;
+    rdfs:label "Mediterranean coastal AOI candidates" .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/nominatim-response> a prov:Entity ;
+    rdfs:label "Nominatim AOI geocoding response" .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/overpass-coastline-response> a prov:Entity ;
+    rdfs:label "Overpass coastline feature response" .
 
 <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-elevation> a prov:Entity ;
     rdfs:label "Transects with elevation scores" ;
@@ -1006,14 +1256,33 @@ hartis:cvi-run-example-001 a prov:Bundle,
     prov:type ospd:VectorDataset ;
     prov:wasGeneratedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-slope> .
 
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> a prov:Entity ;
-    rdfs:label "Validated CVI configuration" ;
-    prov:wasGeneratedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/setup-env> .
+<https://hartis.org/ospd2026/cvi-run-example-001/activity/generate-transects> a prov:Activity ;
+    dcterms:isPartOf <https://hartis.org/ospd2026/cvi-run-example-001/runtime> ;
+    p-plan:correspondsToStep <https://hartis.org/ospd2026/cvi-workflow/step/generate-transects> ;
+    prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> ;
+    prov:qualifiedUsage [ prov:entity <https://hartis.org/ospd2026/cvi-run-example-001/entity/coastline-gpkg> ;
+            prov:hadRole <https://hartis.org/ospd2026/role/sourceCoastline> ] ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/cvi-transect-generation> ;
+    prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/coastline-gpkg> ;
+    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest>,
+        <https://hartis.org/ospd2026/cvi-workflow/software/generate-transects-py> ;
+    prov:wasInformedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/extract-coastline> .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem> a prov:Entity ;
+    rdfs:label "Copernicus DEM source" .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-geojson> a prov:Entity ;
+    rdfs:label "Generated CVI transects" ;
+    prov:type ospd:VectorDataset ;
+    prov:wasGeneratedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/generate-transects> .
 
 <https://hartis.org/ospd2026/cvi-run-example-001/runtime> a prov:Activity,
         acttype:WorkflowRun ;
     rdfs:label "Illustrative CVI workflow execution" ;
     prov:generated <https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-cvi-equal> ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest> ;
+            prov:hadPlan hartis:cvi-workflow ] ;
     prov:type acttype:WorkflowRun ;
     prov:used <https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem>,
         <https://hartis.org/ospd2026/cvi-run-example-001/entity/cvi-scoring-config>,
@@ -1022,90 +1291,26 @@ hartis:cvi-run-example-001 a prov:Bundle,
         <https://hartis.org/ospd2026/cvi-run-example-001/entity/med-coastal-aois>,
         <https://hartis.org/ospd2026/cvi-run-example-001/entity/nominatim-response>,
         <https://hartis.org/ospd2026/cvi-run-example-001/entity/overpass-coastline-response> ;
-    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest> ;
-    hartis:workflowDefinition hartis:cvi-workflow .
-
-<https://hartis.org/ospd2026/cvi-workflow/step/compute-cvi> a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Compute final Coastal Vulnerability Index classification" ;
-    prov:type prov:Plan,
-        ospd:ProcessingStep .
-
-<https://hartis.org/ospd2026/cvi-workflow/step/compute-elevation> a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Compute coastal elevation vulnerability score per transect" ;
-    prov:type prov:Plan,
-        ospd:ProcessingStep .
-
-<https://hartis.org/ospd2026/cvi-workflow/step/compute-erosion> a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Compute erosion vulnerability score per transect" ;
-    prov:type prov:Plan,
-        ospd:ProcessingStep .
-
-<https://hartis.org/ospd2026/cvi-workflow/step/compute-landcover> a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Compute land-cover vulnerability score per transect" ;
-    prov:type prov:Plan,
-        ospd:ProcessingStep .
-
-<https://hartis.org/ospd2026/cvi-workflow/step/compute-slope> a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Compute slope vulnerability score per transect" ;
-    prov:type prov:Plan,
-        ospd:ProcessingStep .
-
-<https://hartis.org/ospd2026/cvi-workflow/step/extract-coastline> a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Extract coastline geometry for selected AOI" ;
-    prov:type prov:Plan,
-        ospd:ProcessingStep .
-
-<https://hartis.org/ospd2026/cvi-workflow/step/generate-transects> a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Generate cross-shore transects from coastline" ;
-    prov:type prov:Plan,
-        ospd:ProcessingStep .
-
-<https://hartis.org/ospd2026/cvi-workflow/step/setup-env> a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Validate CVI configuration and initialize output workspace" ;
-    prov:type prov:Plan,
-        ospd:ProcessingStep .
-
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/copernicus-dem> a prov:Entity ;
-    rdfs:label "Copernicus DEM source" .
-
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/cvi-scoring-config> a prov:Entity ;
-    rdfs:label "CVI scoring configuration" .
-
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/deltares-chw-erosion-wfs> a prov:Entity ;
-    rdfs:label "Deltares Coastal Hazard Wheel erosion response" .
-
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/esa-worldcover-2021> a prov:Entity ;
-    rdfs:label "ESA WorldCover 2021 source" .
-
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/med-coastal-aois> a prov:Entity ;
-    rdfs:label "Mediterranean coastal AOI candidates" .
-
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/nominatim-response> a prov:Entity ;
-    rdfs:label "Nominatim AOI geocoding response" .
-
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/overpass-coastline-response> a prov:Entity ;
-    rdfs:label "Overpass coastline feature response" .
-
-<https://hartis.org/ospd2026/cvi-run-example-001/entity/transects-with-cvi-equal> a prov:Entity ;
-    rdfs:label "Final CVI classification" ;
-    prov:type ospd:VectorDataset ;
-    prov:wasGeneratedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/compute-cvi> .
+    prov:wasAssociatedWith <https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest> .
 
 hartis:cvi-workflow a prov:Entity,
         prov:Plan,
         acttype:WorkflowPlan ;
     rdfs:label "HARTIS Coastal Vulnerability Index workflow" ;
-    prov:type prov:Plan,
-        acttype:WorkflowPlan,
-        ospd:WorkflowDefinition .
+    prov:type p-plan:Plan,
+        prov:Plan,
+        acttype:WorkflowPlan .
+
+<https://hartis.org/ospd2026/cvi-workflow/container/cvi-workflow-latest> a prov:Agent,
+        prov:SoftwareAgent,
+        acttype:WorkflowRunner ;
+    rdfs:label "CVI workflow container (ghcr.io/hartis-org/cvi-workflow:latest)" ;
+    prov:type prov:SoftwareAgent,
+        acttype:WorkflowRunner .
+
+<https://hartis.org/ospd2026/cvi-run-example-001/entity/validated-config> a prov:Entity ;
+    rdfs:label "Validated CVI configuration" ;
+    prov:wasGeneratedBy <https://hartis.org/ospd2026/cvi-run-example-001/activity/setup-env> .
 
 
 ```
@@ -1159,7 +1364,8 @@ properties:
     x-jsonld-id: https://hartis.org/ospd2026/workflowDefinition
     x-jsonld-type: '@id'
   plans:
-    description: Design-time plans, one per processing step.
+    description: 'Design-time plans, one per processing step: the p-plan:Steps of
+      the workflow definition (p-plan:isStepOfPlan).'
     type: array
     minItems: 1
     items:
@@ -1180,28 +1386,30 @@ properties:
           type: string
     x-jsonld-id: '@included'
   runtime:
-    description: The workflow execution as a whole, containing the step activities.
+    description: The workflow execution as a whole (an acttype:WorkflowRun), containing
+      the step activities, each dcterms:isPartOf it.
     allOf:
     - $ref: https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml
     required:
     - id
     - provType
-    - workflowDefinition
+    - qualifiedAssociation
     - activities
     properties:
-      workflowDefinition:
-        description: Reference to the workflow definition this run executes.
-        type: string
-        x-jsonld-id: https://hartis.org/ospd2026/workflowDefinition
-        x-jsonld-type: '@id'
+      qualifiedAssociation:
+        description: The run follows the workflow definition (prov:hadPlan), executed
+          by its workflow runner (prov:agent).
+        required:
+        - agent
+        - hadPlan
       activities:
         type: array
         minItems: 1
         items:
           $ref: '#/$defs/activity'
-        x-jsonld-id: dct:hasPart
-        x-jsonld-type: '@id'
-    x-jsonld-id: '@included'
+        x-jsonld-reverse: dcterms:isPartOf
+    x-jsonld-id: dcterms:hasPart
+    x-jsonld-type: '@id'
   entities:
     description: Data used and generated by the run.
     type: array
@@ -1226,9 +1434,9 @@ $defs:
     - generated
     properties:
       plan:
-        description: Reference to the design-time plan this step executes.
+        description: The step of the workflow plan this activity executes (p-plan:correspondsToStep).
         type: string
-        x-jsonld-id: https://hartis.org/ospd2026/plan
+        x-jsonld-id: http://purl.org/net/p-plan#correspondsToStep
         x-jsonld-type: '@id'
       used:
         type: array
@@ -1240,8 +1448,12 @@ $defs:
         type: array
       wasAssociatedWith:
         type: array
+x-jsonld-extra-terms:
+  p-plan:isStepOfPlan:
+    x-jsonld-type: '@id'
 x-jsonld-prefixes:
   hartis: https://hartis.org/ospd2026/
+  p-plan: http://purl.org/net/p-plan#
   ospd: https://www.opengis.net/def/ospd/2026/
 x-bblocks-metadata:
   itemIdentifier: ogc.osc.prov-profiles.hartis-provenance.cvi-workflow
@@ -1709,6 +1921,15 @@ Links to the schema:
       "@type": "@id"
     },
     "label": "rdfs:label",
+    "dcterms:isPartOf": {
+      "@type": "@id"
+    },
+    "p-plan:correspondsToStep": {
+      "@type": "@id"
+    },
+    "p-plan:isStepOfPlan": {
+      "@type": "@id"
+    },
     "workflowDefinition": {
       "@id": "hartis:workflowDefinition",
       "@type": "@id"
@@ -1727,15 +1948,15 @@ Links to the schema:
         "activities": {
           "@context": {
             "plan": {
-              "@id": "hartis:plan",
+              "@id": "p-plan:correspondsToStep",
               "@type": "@id"
             }
           },
-          "@id": "dct:hasPart",
-          "@type": "@id"
+          "@reverse": "dcterms:isPartOf"
         }
       },
-      "@id": "@included"
+      "@id": "dcterms:hasPart",
+      "@type": "@id"
     },
     "entities": "@included",
     "prov": "http://www.w3.org/ns/prov#",
@@ -1752,6 +1973,7 @@ Links to the schema:
     "dcterms": "http://purl.org/dc/terms/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "acttype": "https://w3id.org/ogc/rim/activity-type/",
+    "p-plan": "http://purl.org/net/p-plan#",
     "hartis": "https://hartis.org/ospd2026/",
     "ospd": "https://www.opengis.net/def/ospd/2026/",
     "@version": 1.1

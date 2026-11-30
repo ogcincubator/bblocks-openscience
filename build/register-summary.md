@@ -20,17 +20,17 @@ Output schema for the buffer geometry process
 
 Input schema for the buffer geometry process
 
+### `ogc.osc.prov-examples.rss-hydro.processing-activity` — Processing activity provenance
+
+**Type:** schema
+
+Generic W3C PROV profile of one geospatial processing activity.
+
 ### `ogc.osc.prov-profiles.processing-step` — Registered Processing Step
 
 **Type:** schema
 
 A PROV Activity describing one processing step, typed by a process type from a governed register.
-
-### `ogc.osc.rss-hydro.processing-activity` — Processing activity provenance
-
-**Type:** schema
-
-Generic W3C PROV profile of one geospatial processing activity.
 
 ### `ogc.osc.api-profiles.processes.sample-implementation.schemas.buffer-geometry.inputDescription` — Buffer geometry process input description
 
@@ -50,6 +50,12 @@ Description for the output of the buffer geometry process
 
 Ontology describing the Common Workflow Language (CWL) model
 
+### `ogc.osc.prov-examples.rss-hydro.ontology.activities` — MoM workflow activity types
+
+**Type:** model
+
+Activity and entity types emitted by the RSS-Hydro Model of Models flood workflow, as subclasses of prov:Activity and prov:Entity.
+
 ### `ogc.osc.prov-profiles.aganitha-ndvi` — Geospatial Processing Step Provenance
 
 **Type:** schema
@@ -61,12 +67,6 @@ A profile of the PROV-O building block constrained to the description of a singl
 **Type:** schema
 
 Provenance of a workflow run as a PROV graph in which every activity is a registered processing step.
-
-### `ogc.osc.rss-hydro.ontology.activities` — MoM workflow activity types
-
-**Type:** model
-
-Activity and entity types emitted by the RSS-Hydro Model of Models flood workflow, as subclasses of prov:Activity and prov:Entity.
 
 ### `ogc.osc.api-profiles.processes.ipt.results` — Result schema for IPT
 
@@ -98,6 +98,12 @@ Collection of output descriptions
 
 A modular standards-based ontology for describing interoperable and reproduceable scientific workflows. References individual ontology modules for different aspects, to maximise re-usability.
 
+### `ogc.osc.prov-examples.rss-hydro.workflow.model-of-models` — Model of Models workflow
+
+**Type:** schema
+
+Tested provenance example of a slice of the RSS-Hydro Model of Models flood workflow: per-watershed aggregation of a gridded source, hazard score accumulation with extra model inputs, and the final alert from the hazard scores of all sources. GFMS and GloFAS are example sources.
+
 ### `ogc.osc.prov-examples.52n-provenance.cool-spots` — Cool Spot Workflow Provenance Profile
 
 **Type:** schema
@@ -115,12 +121,6 @@ Vegetation Productivity Trend Workflow Provenance Profile.
 **Type:** schema
 
 A provenance profile for the complete HARTIS Coastal Vulnerability Index workflow, from configuration and source data through coastline extraction, transect generation, indicator calculations and the final CVI result.
-
-### `ogc.osc.rss-hydro.workflow.model-of-models` — Model of Models workflow
-
-**Type:** schema
-
-Tested provenance example of a slice of the RSS-Hydro Model of Models flood workflow: per-watershed aggregation of a gridded source, hazard score accumulation with extra model inputs, and the final alert from the hazard scores of all sources. GFMS and GloFAS are example sources.
 
 ### `ogc.osc.api-profiles.processes.ipt.execute` — Execute (request) schema for IPT
 

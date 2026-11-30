@@ -1,0 +1,39 @@
+@prefix acttype: <https://w3id.org/ogc/rim/activity-type/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:example:step:reproject> a prov:Activity ;
+    dcterms:isPartOf <urn:example:run:42> ;
+    prov:generated <urn:example:dataset:areas-utm32n> ;
+    prov:type <https://w3id.org/ogc/ospd/activity-type/GA018> ;
+    prov:used <urn:example:dataset:areas-wgs84> ;
+    prov:wasAssociatedWith <urn:example:agent:pipeline> .
+
+<urn:example:run:42> a prov:Activity,
+        acttype:WorkflowRun ;
+    prov:generated <urn:example:dataset:areas-utm32n> ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent <urn:example:agent:pipeline> ;
+            prov:hadPlan <urn:example:workflow:cool-spots> ] ;
+    prov:type acttype:WorkflowRun ;
+    prov:used <urn:example:dataset:areas-wgs84> ;
+    prov:wasAssociatedWith <urn:example:agent:pipeline> .
+
+<urn:example:workflow:cool-spots> a prov:Entity,
+        prov:Plan,
+        acttype:WorkflowPlan ;
+    rdfs:label "Cool spots workflow" ;
+    prov:type prov:Plan,
+        acttype:WorkflowPlan .
+
+<urn:example:dataset:areas-wgs84> a prov:Entity ;
+    rdfs:label "Green areas (WGS 84)" .
+
+<urn:example:agent:pipeline> a prov:Agent,
+        prov:SoftwareAgent,
+        acttype:WorkflowRunner ;
+    rdfs:label "Spatial workflow runner" ;
+    prov:type prov:SoftwareAgent,
+        acttype:WorkflowRunner .
+

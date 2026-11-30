@@ -1247,7 +1247,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.osc.prov-examples.52n-provenance.cool-spots
   register: https://ogcincubator.github.io/bblocks-openscience/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-26'
+  dateOfLastChange: '2026-11-30'
 
 ```
 
@@ -1709,6 +1709,15 @@ Links to the schema:
       "@type": "@id"
     },
     "label": "rdfs:label",
+    "dcterms:isPartOf": {
+      "@type": "@id"
+    },
+    "p-plan:correspondsToStep": {
+      "@type": "@id"
+    },
+    "p-plan:isStepOfPlan": {
+      "@type": "@id"
+    },
     "isPartOf": {
       "@id": "dct:isPartOf",
       "@type": "@id"
@@ -1731,6 +1740,7 @@ Links to the schema:
     "dcterms": "http://purl.org/dc/terms/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "acttype": "https://w3id.org/ogc/rim/activity-type/",
+    "p-plan": "http://purl.org/net/p-plan#",
     "ex": "https://example.org/cool-spots#",
     "@version": 1.1
   }

@@ -1,0 +1,23 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/prov-profiles/workflow-graph/context.jsonld",
+  "@graph": [
+    {
+      "id": "urn:example:dataset:areas-wgs84",
+      "provType": "Entity",
+      "label": "Green areas (WGS 84)"
+    },
+    {
+      "id": "urn:example:step:reproject",
+      "provType": "Activity",
+      "activityType": "https://w3id.org/ogc/ospd/activity-type/GA018",
+      "used": "urn:example:dataset:areas-wgs84",
+      "generated": "urn:example:dataset:areas-utm32n",
+      "wasAssociatedWith": {
+        "id": "urn:example:workflow:cool-spots",
+        "provType": "Agent",
+        "agentType": "acttype:WorkflowPlan",
+        "label": "Cool spots workflow, wrongly recorded as the agent that ran the step"
+      }
+    }
+  ]
+}
