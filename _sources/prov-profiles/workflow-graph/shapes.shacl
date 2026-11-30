@@ -2,6 +2,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wg: <https://w3id.org/ogc/osc/prov-profiles/workflow-graph#> .
+@prefix acttype: <https://w3id.org/ogc/rim/activity-type/> .
 
 # Reusable descriptions - plans (including workflow definitions) and agents -
 # should have an rdfs:label; a missing label is reported as a warning. This
@@ -31,3 +32,43 @@ wg:AgentHasLabel
     sh:severity sh:Warning ;
     sh:message "An agent should have an rdfs:label, given directly or generated during uplift." ;
   ] .
+
+# Workflow roles. The generic workflow classes of the activity type register
+# profile keep apart the workflow that can be run (acttype:WorkflowPlan, a
+# prov:Plan and so an entity), one execution of it (acttype:WorkflowRun, a
+# prov:Activity) and what executes it (acttype:WorkflowRunner, a prov:Agent).
+# uplift/types.shacl asserts these prov:type values as rdf:type, so the shapes
+# below can target them. A run should name the plan it followed and its runner;
+# missing links are reported as warnings.
+
+wg:WorkflowRunFollowsPlan
+  a sh:NodeShape ;
+  sh:targetClass acttype:WorkflowRun ;
+  sh:class prov:Activity ;
+  sh:message "A workflow run (acttype:WorkflowRun) is an execution: it must be a prov:Activity." ;
+  sh:property [
+    sh:path ( prov:qualifiedAssociation prov:hadPlan ) ;
+    sh:qualifiedValueShape [ sh:class acttype:WorkflowPlan ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Warning ;
+    sh:message "A workflow run should name the workflow it executed: prov:qualifiedAssociation / prov:hadPlan an acttype:WorkflowPlan." ;
+  ] ;
+  sh:property [
+    sh:path [ sh:alternativePath ( prov:wasAssociatedWith ( prov:qualifiedAssociation prov:agent ) ) ] ;
+    sh:qualifiedValueShape [ sh:class acttype:WorkflowRunner ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Warning ;
+    sh:message "A workflow run should name what executed it: an acttype:WorkflowRunner, by prov:wasAssociatedWith or prov:qualifiedAssociation / prov:agent." ;
+  ] .
+
+wg:WorkflowPlanIsEntity
+  a sh:NodeShape ;
+  sh:targetClass acttype:WorkflowPlan ;
+  sh:class prov:Entity ;
+  sh:message "A workflow plan (acttype:WorkflowPlan) describes a workflow that can be run: it must be a prov:Entity (a prov:Plan), not an activity." .
+
+wg:WorkflowRunnerIsAgent
+  a sh:NodeShape ;
+  sh:targetClass acttype:WorkflowRunner ;
+  sh:class prov:Agent ;
+  sh:message "A workflow runner (acttype:WorkflowRunner) executes runs: it must be a prov:Agent." .
