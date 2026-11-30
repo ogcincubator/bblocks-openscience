@@ -143,7 +143,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.osc.prov-examples.rss-hydro.ontology.activities
   register: https://ogcincubator.github.io/bblocks-openscience/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-10-14'
+  dateOfLastChange: '2026-11-30'
 
 ```
 

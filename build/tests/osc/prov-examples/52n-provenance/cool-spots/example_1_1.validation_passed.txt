@@ -1,5 +1,5 @@
 Validation report for ogc.osc.prov-examples.52n-provenance.cool-spots - Cool Spot Workflow Provenance Profile
-Generated 2026-11-30T08:06:31.572953+00:00
+Generated 2026-11-30T11:13:04.984817+00:00
 === Files ===
 Using example.json from examples
 JSON-LD context is present - uplifting
@@ -17,75 +17,75 @@ Using SHACL closure graph sources (declared closures, ontologies and RDF data re
 Validation result for _sources/prov-profiles/workflow-graph/shapes.shacl: no results
 Focus nodes for _sources/prov-profiles/workflow-graph/shapes.shacl:
  - Shape wg:WorkflowRunFollowsPlan/sh:property/sh:qualifiedValueShape: *none*
- - Shape wg:AgentHasLabel: <https://orcid.org/0000-0003-4718-2959>,ex:gisPipelineEngine
  - Shape wg:WorkflowRunnerIsAgent: ex:gisPipelineEngine
  - Shape wg:WorkflowRunFollowsPlan: ex:workflowRun
  - Shape wg:WorkflowRunFollowsPlan/sh:property/sh:qualifiedValueShape: *none*
+ - Shape wg:AgentHasLabel: <https://orcid.org/0000-0003-4718-2959>,ex:gisPipelineEngine
  - Shape wg:WorkflowPlanIsEntity: ex:coolSpotsScript
  - Shape wg:PlanHasLabel: ex:coolSpotsScript
 
 Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:
- - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: ex:file_coolSpots,ex:unservedAreas,ex:cityBoundary,ex:file_coolSpotsFiltered,ex:file_ring0_75,ex:file_ring75_150,ex:overpassApi,ex:file_city,ex:openStreetMap,ex:processInputs,ex:rawOsmData,ex:file_ring150_225,ex:file_buffer,ex:coolSpotsScript,ex:finalOutputPackage,ex:primaryBuffers,ex:file_diff,ex:nominatimApi,ex:reprojectedData,ex:multiLevelBuffers,ex:file_ring225_300,ex:filteredCoolSpots
- - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: ex:coolSpotsScript
- - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: ex:finalOutputPackage
- - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: ex:act2_acquireData,ex:act3_reproject,ex:act1_geocodeCity,ex:act7_calcDifferences,ex:act5_buffer300m,ex:workflowRun,ex:act8_exportOutputs,ex:act6_bufferMultiLevel,ex:act4_filterAreas
+ - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: ex:coolSpotsScript
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*
  - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: ex:finalOutputPackage
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: ex:file_ring225_300,ex:reprojectedData,ex:primaryBuffers,ex:finalOutputPackage,ex:file_buffer,ex:multiLevelBuffers,ex:file_ring75_150,ex:nominatimApi,ex:coolSpotsScript,ex:file_ring0_75,ex:filteredCoolSpots,ex:openStreetMap,ex:cityBoundary,ex:rawOsmData,ex:processInputs,ex:file_ring150_225,ex:file_coolSpotsFiltered,ex:overpassApi,ex:file_coolSpots,ex:file_diff,ex:file_city,ex:unservedAreas
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: ex:act4_filterAreas,ex:act7_calcDifferences,ex:act2_acquireData,ex:workflowRun,ex:act8_exportOutputs,ex:act3_reproject,ex:act6_bufferMultiLevel,ex:act5_buffer300m,ex:act1_geocodeCity
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*
 
 Validation result for _sources/prov-profiles/processing-step/shapes.shacl: no results
 Focus nodes for _sources/prov-profiles/processing-step/shapes.shacl:
- - Shape ps:StepHasOutput: ex:act2_acquireData,ex:act3_reproject,ex:act1_geocodeCity,ex:act7_calcDifferences,ex:act5_buffer300m,ex:workflowRun,ex:act8_exportOutputs,ex:act6_bufferMultiLevel,ex:act4_filterAreas
- - Shape ps:StepHasInput: ex:act2_acquireData,ex:act3_reproject,ex:act1_geocodeCity,ex:act7_calcDifferences,ex:act5_buffer300m,ex:workflowRun,ex:act8_exportOutputs,ex:act6_bufferMultiLevel,ex:act4_filterAreas
+ - Shape ps:StepHasOutput: ex:act4_filterAreas,ex:act7_calcDifferences,ex:act2_acquireData,ex:workflowRun,ex:act8_exportOutputs,ex:act3_reproject,ex:act6_bufferMultiLevel,ex:act5_buffer300m,ex:act1_geocodeCity
+ - Shape ps:StepHasInput: ex:act4_filterAreas,ex:act7_calcDifferences,ex:act2_acquireData,ex:workflowRun,ex:act8_exportOutputs,ex:act3_reproject,ex:act6_bufferMultiLevel,ex:act5_buffer300m,ex:act1_geocodeCity
 
 === End SHACL ===
 

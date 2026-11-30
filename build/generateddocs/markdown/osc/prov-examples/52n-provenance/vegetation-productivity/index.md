@@ -903,10 +903,10 @@ ex:step2_post_sen_stac_metadata a prov:Activity ;
     dcterms:isPartOf ex:vegetation_productivity_run ;
     rdfs:comment "Creates STAC collection and items for the COGs and embeds the available provenance information: algorithm repository and version, processing backend and input parameters." ;
     prov:endedAtTime "2026-08-21T11:06:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ex:prefect ],
-        [ prov:agent ex:postprocessing_container ;
+    prov:qualifiedAssociation [ prov:agent ex:postprocessing_container ;
             prov:hadPlan ex:postprocessing_code ],
-        [ prov:agent ex:pystac ] ;
+        [ prov:agent ex:pystac ],
+        [ prov:agent ex:prefect ] ;
     prov:startedAtTime "2026-08-21T11:02:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/catalog-export> ;
     prov:used ex:bap_process_graph,
@@ -1033,10 +1033,10 @@ ex:step1_post_b_bap_stac_metadata a prov:Activity ;
     dcterms:isPartOf ex:vegetation_productivity_run ;
     rdfs:comment "Creates STAC collection and items for the COGs and embeds the available provenance information: openEO process graph, processing backend and input parameters." ;
     prov:endedAtTime "2026-08-21T10:49:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ex:postprocessing_container ;
+    prov:qualifiedAssociation [ prov:agent ex:pystac ],
+        [ prov:agent ex:postprocessing_container ;
             prov:hadPlan ex:postprocessing_code ],
-        [ prov:agent ex:prefect ],
-        [ prov:agent ex:pystac ] ;
+        [ prov:agent ex:prefect ] ;
     prov:startedAtTime "2026-08-21T10:46:00+00:00"^^xsd:dateTime ;
     prov:type <https://w3id.org/ogc/ospd/activity-type/catalog-export> ;
     prov:used ex:bap_cogs,
@@ -1104,11 +1104,11 @@ ex:step1_bap a prov:Activity ;
     rdfs:label "Step 1: Best available pixel composites" ;
     dcterms:isPartOf ex:vegetation_productivity_run ;
     prov:endedAtTime "2026-08-21T10:42:00+00:00"^^xsd:dateTime ;
-    prov:qualifiedAssociation [ prov:agent ex:openeo_client ;
+    prov:qualifiedAssociation [ prov:agent ex:prefect ],
+        [ prov:agent ex:openeo_client ;
             prov:hadPlan ex:bap_process_graph ],
         [ prov:agent ex:openeo_backend ;
-            prov:hadPlan ex:bap_process_graph ],
-        [ prov:agent ex:prefect ] ;
+            prov:hadPlan ex:bap_process_graph ] ;
     prov:startedAtTime "2026-08-21T10:00:10+00:00"^^xsd:dateTime ;
     prov:type openeo:BatchJob,
         <https://w3id.org/ogc/ospd/activity-type/GA016> ;
