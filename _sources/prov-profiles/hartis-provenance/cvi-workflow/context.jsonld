@@ -2,6 +2,7 @@
   "@context": {
     "ospd": "https://www.opengis.net/def/ospd/2026/",
     "hartis": "https://hartis.org/ospd2026/",
+    "p-plan": "http://purl.org/net/p-plan#",
     "processType": {
       "@id": "dct:type",
       "@type": "@id"
@@ -11,15 +12,20 @@
       "@type": "@id"
     },
     "plan": {
-      "@id": "hartis:plan",
+      "@id": "p-plan:correspondsToStep",
       "@type": "@id"
     },
     "activities": {
-      "@id": "dct:hasPart",
+      "@reverse": "dcterms:isPartOf"
+    },
+    "p-plan:isStepOfPlan": {
       "@type": "@id"
     },
     "plans": "@included",
-    "runtime": "@included",
+    "runtime": {
+      "@id": "dcterms:hasPart",
+      "@type": "@id"
+    },
     "entities": "@included"
   }
 }

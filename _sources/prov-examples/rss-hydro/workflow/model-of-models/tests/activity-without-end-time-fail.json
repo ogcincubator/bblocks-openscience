@@ -2,7 +2,10 @@
   {
     "id": "run:mom",
     "provType": "Agent",
-    "agentType": "prov:SoftwareAgent",
+    "agentType": [
+      "prov:SoftwareAgent",
+      "acttype:WorkflowRunner"
+    ],
     "name": "MoMProduction",
     "dcterms:hasVersion": "0.0.1-alpha"
   },
@@ -21,7 +24,7 @@
   {
     "id": "run:workflow-run",
     "provType": "Activity",
-    "activityType": "https://w3id.org/ogc/ospd/activity-type/workflow",
+    "activityType": "acttype:WorkflowRun",
     "name": "MoM workflow run, 2026-03-02 00:00",
     "startedAtTime": "2026-03-02T01:05:33Z",
     "endedAtTime": "2026-03-02T01:12:52Z",
@@ -29,7 +32,22 @@
       "run:mom",
       "run:rss-hydro",
       "run:server"
-    ]
+    ],
+    "qualifiedAssociation": {
+      "provType": "Association",
+      "agent": "run:mom",
+      "hadPlan": "mom:workflow"
+    }
+  },
+  {
+    "id": "mom:workflow",
+    "provType": "Entity",
+    "entityType": [
+      "prov:Plan",
+      "acttype:WorkflowPlan"
+    ],
+    "name": "Model of Models flood workflow",
+    "dcterms:hasVersion": "0.0.1-alpha"
   },
   {
     "id": "run:umd",
@@ -101,7 +119,8 @@
       "run:rss-hydro",
       "run:server"
     ],
-    "dcterms:isPartOf": "run:workflow-run"
+    "dcterms:isPartOf": "run:workflow-run",
+    "p-plan:correspondsToStep": "mom:workflow-aggregation"
   },
   {
     "id": "run:gfms-aggregates",
@@ -149,6 +168,7 @@
     "mom:dataType": "GloFAS",
     "dcterms:format": "text/csv",
     "mom:glofasNodataValue": -9999,
+    "mom:dataTime": "2026-03-02T00:00:00Z",
     "generatedAtTime": "2026-03-02T00:58:12Z",
     "wasDerivedFrom": "run:glofas-txt"
   },
@@ -195,7 +215,6 @@
     "processType": "https://w3id.org/ogc/ospd/activity-type/WeightedScoringAndClassification",
     "name": "GloFAS + GFMS hazard score accumulation",
     "startedAtTime": "2026-03-02T01:12:40Z",
-    "endedAtTime": "2026-03-02T01:12:47Z",
     "used": [
       "run:gfms-aggregates",
       "run:gfms-summary-prev",
@@ -215,7 +234,8 @@
       "run:rss-hydro",
       "run:server"
     ],
-    "dcterms:isPartOf": "run:workflow-run"
+    "dcterms:isPartOf": "run:workflow-run",
+    "p-plan:correspondsToStep": "mom:workflow-hazard-accumulation"
   },
   {
     "id": "run:gfms-summary",
@@ -348,7 +368,8 @@
       "run:rss-hydro",
       "run:server"
     ],
-    "dcterms:isPartOf": "run:workflow-run"
+    "dcterms:isPartOf": "run:workflow-run",
+    "p-plan:correspondsToStep": "mom:workflow-final-alert"
   },
   {
     "id": "run:final-alert-output",

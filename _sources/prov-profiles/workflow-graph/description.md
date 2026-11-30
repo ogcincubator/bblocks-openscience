@@ -36,6 +36,21 @@ specific types, as IRIs or CURIEs.
 Outputs are commonly stated from the entity side (`wasGeneratedBy`); the
 processing-step SHACL shapes accept either direction.
 
+### Workflow roles
+
+A run, the workflow it executes and what executes it are kept apart with the generic workflow
+classes of the [activity type register profile](https://w3id.org/ogc/rim/activity-type/):
+
+| Role | Type | Linked by |
+|---|---|---|
+| Workflow (what can be run) | `acttype:WorkflowPlan`, a `prov:Plan` and so an entity | the run's `prov:qualifiedAssociation` / `prov:hadPlan` |
+| Execution | `acttype:WorkflowRun`, a `prov:Activity` | |
+| Executor | `acttype:WorkflowRunner`, a `prov:Agent` (usually also `prov:SoftwareAgent`) | the run's `prov:wasAssociatedWith` or `prov:qualifiedAssociation` / `prov:agent` |
+| Each step of the run | its process type | `dcterms:isPartOf` the run; with P-Plan, `p-plan:correspondsToStep` its step of the plan |
+
+SHACL checks that a workflow plan is an entity and a workflow runner an agent (violations), and
+reports a run that names no plan or no runner (warnings).
+
 ### Type uplift
 
 The PROV building blocks map `entityType`, `activityType` and `agentType` to `prov:type`; only

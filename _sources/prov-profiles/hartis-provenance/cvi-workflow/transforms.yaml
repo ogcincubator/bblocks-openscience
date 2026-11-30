@@ -1,0 +1,40 @@
+$schema: https://raw.githubusercontent.com/opengeospatial/bblocks-postprocess/refs/heads/master/ogc/bblocks/schemas/transforms.schema.yaml
+transforms:
+  - id: prov-type-to-rdf-type
+    description: |
+      Entails `rdf:type` from `prov:type`: returns the uplifted RDF of each example with an
+      `rdf:type` triple added for every IRI-valued `prov:type` (e.g. from `entityType`,
+      `activityType` or `agentType`).
+    type: sparql-construct
+    inputs:
+      mediaTypes:
+        - text/turtle
+    outputs:
+      mediaTypes:
+        - mimeType: text/turtle
+          defaultExtension: ttl
+    ref: ../../../transforms/prov-type-to-rdf-type.sparql
+
+  - id: prov-activity-summary
+    description: |
+      HTML summary of the PROV activities in the example's uplifted RDF: each activity's label (or
+      ID) and activity types, its agents, the entities it used and generated (with their types),
+      and the previous and next activities. Activity, entity and agent types link to their
+      definitions; their labels and descriptions are retrieved in the browser with the OGC
+      jsonld-ui-utils library, from the SPARQL endpoint the OSPD activity types register publishes to.
+      Viewer source: https://github.com/ogcincubator/prov-viewers
+    type: python
+    inputs:
+      mediaTypes:
+        - text/turtle
+    outputs:
+      mediaTypes:
+        - mimeType: text/html
+          defaultExtension: html
+    ref: https://raw.githubusercontent.com/ogcincubator/prov-viewers/main/transforms/prov-activity-summary.py
+    metadata:
+      dependencies:
+        pip: rdflib
+      resolver:
+        sparqlEndpoints:
+          - https://defs-hosted.opengis.net/fuseki-ospd/query
